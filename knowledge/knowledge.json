@@ -1,0 +1,277 @@
+[
+  {
+    "id": "medios-de-pago",
+    "type": "general",
+    "content": "Aceptamos una amplia variedad de medios y formas de pago para tu comodidad. Puedes utilizar tarjetas de crédito (Visa, MasterCard, American Express), tarjetas de débito de cualquier banco y también puedes pagar de forma segura a través de PayPal.",
+    "tags": [
+      "Qué formas de pago aceptan",
+      "formas de pago",
+      "variedad tarjetas",
+      "pago transferencia",
+      "pago efectivo",
+      "medios de pago",
+      "tarjetas de crédito",
+      "tarjetas de débito",
+      "pagos PayPal"
+    ]
+  },
+  {
+    "id": "pago-en-cuotas",
+    "type": "general",
+    "content": "Sí, ofrecemos opciones para pagar en cuotas. Puedes acceder a cuotas sin interés con tarjetas de crédito de bancos seleccionados en convenio. Revisa las promociones vigentes al momento de pagar.",
+    "tags": ["pagos en cuotas", "pagos por cuotas", "pago cuotas"]
+  },
+  {
+    "id": "horario-atencion",
+    "type": "general",
+    "content": "Nuestra tienda online está abierta para ti las 24 horas del día, los 7 días de la semana. Puedes realizar tus compras en cualquier momento. Nuestro equipo de soporte también está disponible 24/7 para ayudarte.",
+    "tags": ["horario", "atención", "disponibilidad", "atención al cliente", "horario de atención"]
+  },
+  {
+    "id": "zonas-de-despacho",
+    "type": "general",
+    "content": "Realizamos despachos a todo el territorio nacional de Chile. No importa en qué comuna o región te encuentres, garantizamos una entrega rápida y segura de tu pedido directamente en tu domicilio.",
+    "tags": [
+      "zonas despacho",
+      "envíos",
+      "zonas de despacho",
+      "donde despachamos",
+      "despacho nacional",
+      "envíos a domicilio",
+      "despachos a todo el territorio nacional de Chile"
+    ]
+  },
+  {
+    "id": "canales-de-contacto",
+    "type": "general",
+    "content": "Puedes contactar a nuestro equipo de soporte a través de varios canales: enviándonos un correo a soporte@infobot.com, escribiendo a nuestro número de WhatsApp +56912345678 o a través de un mensaje directo en nuestras redes sociales.",
+    "tags": [
+      "canales",
+      "contacto",
+      "atención al cliente",
+      "canales de contacto",
+      "correo de contacto",
+      "WhatsApp",
+      "teléfonos de contacto"
+    ]
+  },
+  {
+    "id": "redes-sociales",
+    "type": "general",
+    "content": "¡Síguenos en nuestras redes sociales para no perderte ninguna novedad! Nuestro usuario es @infobot en Instagram, Facebook y Twitter. Allí publicamos ofertas exclusivas y nuevos lanzamientos.",
+    "tags": [
+      "redes",
+      "sociales",
+      "redes sociales",
+      "Instagram",
+      "Facebook",
+      "Twitter",
+      "rrss",
+      "nuestras redes sociales"
+    ]
+  },
+  {
+    "id": "politica-devoluciones",
+    "type": "general",
+    "content": "Nuestra política de devoluciones te permite retornar un producto si no estás conforme. Tienes un plazo de 30 días corridos desde la fecha de compra para solicitar una devolución. El producto debe estar en su empaque original y sin uso.",
+    "tags": [
+      "politica",
+      "devoluciones",
+      "politica devoluciones",
+      "política",
+      "devolución",
+      "cambio productos",
+      "solicitar una devolución"
+    ]
+  },
+  {
+    "id": "disponibilidad-soporte",
+    "type": "general",
+    "content": "Nuestro equipo de soporte técnico y atención al cliente está disponible para ayudarte las 24 horas del día. No dudes en contactarnos a cualquier hora si tienes alguna consulta o problema con tu pedido.",
+    "tags": [
+      "disponibilidad",
+      "soporte",
+      "atención al cliente",
+      "disponibilidad soporte",
+      "24 horas",
+      "soporte técnico y atención al cliente"
+    ]
+  },
+  {
+    "id": "garantia-productos",
+    "type": "general",
+    "content": "Todos nuestros productos cuentan con una garantía de satisfacción total. Si no estás 100% satisfecho con tu compra, puedes solicitar la devolución de tu dinero. Además, ofrecemos una garantía legal de 6 meses por fallas de fabricación.",
+    "tags": [
+      "garantía",
+      "productos",
+      "garantía productos",
+      "devolución dinero",
+      "satisfacción",
+      "garantía de satisfacción total",
+      "solicitar la devolución de tu dinero"
+    ]
+  },
+  {
+    "id": "seguimiento-de-pedido",
+    "type": "general",
+    "content": "Sí, puedes hacer seguimiento de tu pedido. Una vez que tu compra sea despachada, recibirás un correo electrónico con el número de seguimiento y un enlace para que puedas ver el estado y la ubicación de tu paquete en tiempo real.",
+    "tags": [
+      "seguimiento",
+      "pedido",
+      "seguimiento pedido",
+      "estado pedido",
+      "número de seguimiento",
+      "ubicación de tu paquete"
+    ]
+  },
+  {
+    "id": "seguridad-en-la-compra",
+    "type": "general",
+    "content": "Comprar en nuestro sitio es totalmente seguro. Utilizamos certificados de seguridad SSL para encriptar toda tu información personal y de pago. Tus datos están siempre protegidos con nosotros.",
+    "tags": [
+      "seguridad",
+      "compra",
+      "seguridad compra",
+      "SSL",
+      "encriptación",
+      "datos protegidos",
+      "compra segura",
+      "datos están siempre protegidos"
+    ]
+  },
+  {
+    "id": "disponibilidad-de-stock",
+    "type": "general",
+    "content": "Toda la información sobre la disponibilidad de un producto se encuentra en la página del mismo. Si un producto aparece como 'disponible', significa que tenemos stock para envío inmediato. Si está 'agotado', puedes suscribirte para recibir una notificación cuando vuelva a estar disponible.",
+    "tags": [
+      "disponibilidad",
+      "stock",
+      "disponibilidad stock",
+      "disponibilidad de un producto",
+      "notificación agotado",
+      "producto disponible",
+      "siempre disponible"
+    ]
+  },
+  {
+    "id": "cancelar-un-pedido",
+    "type": "general",
+    "content": "Es posible cancelar un pedido si aún no ha sido despachado. Para hacerlo, debes contactar a nuestro equipo de soporte lo antes posible con tu número de orden para que puedan gestionar la cancelación y el reembolso.",
+    "tags": [
+      "cancelar",
+      "pedido",
+      "Es posible cancelar un pedido",
+      "si aún no ha sido despachado",
+      "cancelación pedido",
+      "cancelacion y reembolso",
+      "como cancelar",
+      "cancelar pedido"
+    ]
+  },
+  {
+    "id": "costo-envio",
+    "type": "general",
+    "content": "El costo de envío depende del monto total de tu compra y del destino. Si tu pedido supera los $10.000 CLP, el envío es completamente gratuito a cualquier parte de Chile. Para compras menores a ese monto, el costo de envío se calcula automáticamente al momento de pagar y puede variar según la región o comuna de destino. Siempre podrás ver el valor exacto antes de finalizar tu compra.",
+    "tags": [
+      "costo",
+      "envío",
+      "costo de envío",
+      "costo envio",
+      "envío gratuito",
+      "envío es completamente gratuito a cualquier parte de Chile",
+      "precio envío gratis",
+      "envío gratis"
+    ]
+  },
+  {
+    "id": "tiempo-de-entrega",
+    "type": "general",
+    "content": "El tiempo de entrega depende de la región de destino. Para Santiago y zonas urbanas principales, los pedidos suelen llegar entre 1 y 3 días hábiles después del despacho. Para otras regiones o zonas rurales, el plazo puede extenderse entre 3 y 7 días hábiles. Te notificaremos por correo electrónico cuando tu pedido sea despachado y podrás hacer seguimiento en línea hasta la entrega.",
+    "tags": [
+      "tiempo",
+      "entrega",
+      "tiempo entrega",
+      "tiempo de entrega depende de la región de destino",
+      "días hábiles entrega",
+      "entrega rápida",
+      "entrega a domicilio regiones o zonas rurales",
+      "entrega regiones o zonas rurales"
+    ]
+  },
+  {
+    "id": "empresa-de-envio",
+    "type": "general",
+    "content": "Trabajamos con empresas de logística reconocidas a nivel nacional para asegurar que tu pedido llegue en perfectas condiciones y a tiempo. La empresa encargada del envío puede variar según la región y el tipo de producto, pero siempre te informaremos cuál será la transportista asignada en el correo de confirmación de despacho. Si tienes preferencia por alguna empresa, puedes indicarlo al momento de comprar y haremos lo posible por cumplir tu solicitud.",
+    "tags": [
+      "empresa",
+      "envío",
+      "empresa de envío",
+      "empresas de logística reconocidas a nivel nacional",
+      "transportista reconocidas a nivel nacional",
+      "empresa de transporte reconocidas a nivel nacional",
+      "envío seguro"
+    ]
+  },
+  {
+    "id": "envio-internacional",
+    "type": "general",
+    "content": "Actualmente solo realizamos envíos dentro de Chile. Si necesitas un envío internacional, por favor contáctanos directamente para evaluar tu caso y ver si podemos ofrecerte una solución personalizada.",
+    "tags": ["envío", "internacional", "envío internacional"]
+  },
+  {
+    "id": "problemas-con-el-envio",
+    "type": "general",
+    "content": "Si tu pedido no llega en el plazo estimado, aparece como entregado pero no lo has recibido, o notas algún problema con el estado del envío, por favor comunícate con nuestro equipo de soporte lo antes posible. Indícanos tu número de orden y una breve descripción del problema. Investigaremos el caso con la empresa de transporte y te daremos una solución rápida, ya sea reenvío, devolución o compensación según corresponda.",
+    "tags": [
+      "problemas",
+      "envío",
+      "problemas con el envío",
+      "retraso del envio",
+      "sin entrega del envio o producto",
+      "pedido no llega en el plazo estimado",
+      "reenvío, devolución o compensación según corresponda",
+      "problema envío"
+    ]
+  },
+  {
+    "id": "precios-envios",
+    "type": "price",
+    "content": "El costo de envío depende del total de tu compra. Ofrecemos envío completamente gratuito en todos los pedidos que superen los $10.000 CLP. Para compras menores a ese monto, el costo se calculará al momento de pagar.",
+    "tags": [
+      "precios",
+      "envío",
+      "precios envío",
+      "costo envíos",
+      "envío gratuito",
+      "envío costo",
+      "valor envío",
+      "envío completamente gratuito en todos los pedidos"
+    ]
+  },
+  {
+    "id": "precios-productos",
+    "type": "price",
+    "content": "Los precios de nuestros productos varían según la categoría y las características específicas de cada uno. Puedes consultar los precios actualizados en nuestro sitio web o en la plataforma de compra. Si tienes dudas sobre un producto en particular, no dudes en contactarnos.",
+    "tags": [
+      "precios",
+      "productos",
+      "precios productos",
+      "catálogo precios productos",
+      "precios los productos",
+      "valor productos"
+    ]
+  },
+  {
+    "id": "productos",
+    "type": "item",
+    "content": "nuestros productos varían según la categoría y las características específicas de cada uno. Tenemos variedad de productos en diferentes categorías como tecnología, hogar, moda y más. Puedes explorar nuestro catálogo completo en nuestro sitio web.",
+    "tags": [
+      "productos",
+      "catálogo",
+      "catálogo de productos",
+      "consulta productos",
+      "productos disponibles",
+      "productos de varias categorías"
+    ]
+  }
+]
