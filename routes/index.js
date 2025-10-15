@@ -4,6 +4,8 @@ import messageRoutes from './message.routes.js';
 import chatRoutes from './chat.routes.js';
 import authRoutes from './auth.routes.js';
 import { executeQuery } from '../config/database.js';
+import ttsRoutes from './tts.routes.js';
+import proactiveAgentRoutes from './proactiveAgent.routes.js';
 
 const router = express.Router();
 
@@ -11,7 +13,8 @@ router.use('/auth', authRoutes);
 router.use('/sessions', sessionRoutes);
 router.use('/messages', messageRoutes);
 router.use('/chat', chatRoutes);
-
+router.use('/tts', ttsRoutes);
+router.use('/proactive-agent', proactiveAgentRoutes);
 router.get('/health', async (req, res) => {
   try {
     // Prueba simple de conexión a la BD

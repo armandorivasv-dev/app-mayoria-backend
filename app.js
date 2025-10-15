@@ -5,6 +5,7 @@ import requestIp from 'request-ip';
 import cookieParser from 'cookie-parser';
 import routes from './routes/index.js';
 import { errorHandler } from './middleware/error.middleware.js';
+import path from 'path';
 
 const app = express();
 
@@ -31,6 +32,9 @@ app.options('*', cors(corsOptions));
 app.use(requestIp.mw());
 app.use(express.json());
 app.use(cookieParser());
+
+// Servir archivos estáticos desde el directorio public
+app.use(express.static(path.join(process.cwd(), 'public')));
 
 app.use('/api', routes);
 
