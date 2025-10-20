@@ -6,6 +6,7 @@ import authRoutes from './auth.routes.js';
 import { executeQuery } from '../config/database.js';
 import ttsRoutes from './tts.routes.js';
 import proactiveAgentRoutes from './proactiveAgent.routes.js';
+import reminderRoutes from './reminder.routes.js';
 
 const router = express.Router();
 
@@ -15,6 +16,8 @@ router.use('/messages', messageRoutes);
 router.use('/chat', chatRoutes);
 router.use('/tts', ttsRoutes);
 router.use('/proactive-agent', proactiveAgentRoutes);
+router.use('/reminders', reminderRoutes);
+
 router.get('/health', async (req, res) => {
   try {
     // Prueba simple de conexión a la BD

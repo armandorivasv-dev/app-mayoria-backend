@@ -3,8 +3,8 @@ const { Pool } = pkg;
 
 // Constantes descriptivas
 const DEFAULT_HOST = 'localhost';
-const DEFAULT_PORT = 5432;
-const DEFAULT_DATABASE = 'chatdb';
+const DEFAULT_PORT = 5433;
+const DEFAULT_DATABASE = 'mayoriadb';
 const DEFAULT_USER = 'postgres';
 const DEFAULT_PASSWORD = 'password123';
 const MAX_CONNECTIONS = 20;
