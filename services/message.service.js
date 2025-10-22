@@ -51,4 +51,13 @@ export class MessageService {
     if (result.error) throw new Error(`Failed to fetch messages count by month: ${result.error.message}`);
     return result;
   };
+
+  static getMessagesBySessionId = async (sessionId, limit = 5) => {
+    try {
+      return await MessageModel.getMessagesBySessionId(sessionId, limit);
+    } catch (error) {
+      console.error('Error obteniendo mensajes por session_id:', error);
+      throw error;
+    }
+  };
 }

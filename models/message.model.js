@@ -79,6 +79,18 @@ export class MessageModel {
     return result[0] ?? { count: 0 };
   };
 
+  static getMessagesBySessionId = async (sessionId, limit = 5) => {
+    const query = `
+    SELECT * FROM chat_messages 
+    WHERE session_id = $1 
+    ORDER BY created_at DESC 
+    LIMIT $2
+  `;
+    const values = [sessionId, limit];
+    const result = await executeQuery(query, values);
+    return result?.reverse() ?? []; // Invertir para orden cronológico
+  };
+
   static getMessagesCountByMonth = async () => {
     const query = `
     SELECT

@@ -1,4 +1,5 @@
-import { proactiveAgentService } from '../services/proactiveAgent.service.js';
+//import { proactiveAgentService } from '../services/proactiveAgent.service.js';
+import { ProactiveAgentService } from '../services/proactiveAgent.service.js';
 
 export const getProactiveMessage = async (req, res) => {
   try {
@@ -7,28 +8,28 @@ export const getProactiveMessage = async (req, res) => {
     let response;
     switch (type) {
       case 'greeting':
-        response = await proactiveAgentService.generateGreeting();
+        response = await ProactiveAgentService.generateGreeting();
         break;
       case 'wellness':
-        response = await proactiveAgentService.generateWellnessCheck();
+        response = await ProactiveAgentService.generateWellnessCheck();
         break;
       case 'motivation':
-        response = await proactiveAgentService.generateMotivationalMessage();
+        response = await ProactiveAgentService.generateMotivationalMessage();
         break;
       case 'health':
-        response = await proactiveAgentService.generateHealthTip();
+        response = await ProactiveAgentService.generateHealthTip();
         break;
       case 'medication':
-        response = await proactiveAgentService.generateMedicationReminder();
+        response = await ProactiveAgentService.generateMedicationReminder();
         break;
       case 'reengagement':
-        response = await proactiveAgentService.generateReengagementMessage();
+        response = await ProactiveAgentService.generateReengagementMessage();
         break;
       case 'timeBased':
-        response = await proactiveAgentService.generateTimeBasedMessage();
+        response = await ProactiveAgentService.generateTimeBasedMessage();
         break;
       default:
-        response = await proactiveAgentService.generateGreeting();
+        response = await ProactiveAgentService.generateGreeting();
     }
 
     res.json(response);

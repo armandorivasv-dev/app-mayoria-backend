@@ -1,4 +1,5 @@
-import { reminderService } from '../services/reminder.service.js';
+//import { reminderService } from '../services/reminder.service.js';
+import { ReminderService } from '../services/reminder.service.js';
 import { ReminderModel } from '../models/reminder.model.js';
 
 export const processMessageForReminders = async (req, res) => {
@@ -9,7 +10,8 @@ export const processMessageForReminders = async (req, res) => {
       return res.status(400).json({ error: 'Mensaje y sessionId son requeridos' });
     }
 
-    const result = await reminderService.processMessage(message, sessionId);
+    // const result = await reminderService.processMessage(message, sessionId);
+    const result = await ReminderService.processMessage(message, sessionId);
 
     if (!result) {
       return res.json({ isReminder: false });

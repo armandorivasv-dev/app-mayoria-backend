@@ -1,7 +1,9 @@
-import { ChatService } from '../services/chat.service.js';
+import ChatService from '../services/chat.service.js';
 import { MessageService } from '../services/message.service.js';
-import { ttsService } from '../services/tts.service.js';
-import { reminderService } from '../services/reminder.service.js'; // Nueva importación
+import { TTSService } from '../services/tts.service.js';
+//import { ttsService } from '../services/tts.service.js';
+//import { reminderService } from '../services/reminder.service.js'; // Nueva importación
+import { ReminderService } from '../services/reminder.service.js';
 
 export const handleChat = async (req, res) => {
   const startTime = Date.now();
@@ -15,7 +17,9 @@ export const handleChat = async (req, res) => {
     }
 
     // Verificar si es un recordatorio
-    const reminderResult = await reminderService.processMessage(userQuestion, sessionId);
+    //const reminderResult = await reminderService.processMessage(userQuestion, sessionId);
+
+    const reminderResult = await ReminderService.processMessage(userQuestion, sessionId);
 
     let systemResponse;
     let audioUrl = null;
@@ -27,20 +31,22 @@ export const handleChat = async (req, res) => {
       // Generar audio si se solicita
       if (generateAudio) {
         try {
-          audioUrl = await ttsService.generateSpeech(systemResponse);
+          audioUrl = await TTSService.generateSpeech(systemResponse);
+          //audioUrl = await ttsService.generateSpeech(systemResponse);
         } catch (audioError) {
           console.error('Error generando audio:', audioError);
         }
       }
     } else {
       // No es un recordatorio, procesar normalmente con RAG
-      systemResponse = await ChatService.processQuestion(userQuestion);
+      systemResponse = await ChatService.processQuestion(userQuestion, sessionId);
       const systemResponseTime = Date.now() - startTime;
 
       // Generar audio si se solicita
       if (generateAudio) {
         try {
-          audioUrl = await ttsService.generateSpeech(systemResponse);
+          //audioUrl = await ttsService.generateSpeech(systemResponse);
+          audioUrl = await TTSService.generateSpeech(systemResponse);
         } catch (audioError) {
           console.error('Error generando audio:', audioError);
         }
