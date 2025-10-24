@@ -1,9 +1,11 @@
 import ChatService from '../services/chat.service.js';
 import { MessageService } from '../services/message.service.js';
 import { TTSService } from '../services/tts.service.js';
-//import { ttsService } from '../services/tts.service.js';
-//import { reminderService } from '../services/reminder.service.js'; // Nueva importación
 import { ReminderService } from '../services/reminder.service.js';
+import { UserProfileService } from '../services/userProfile.service.js';
+import { SessionModel } from '../models/session.model.js';
+import { EmergencyDetectorService } from '../services/emergencyDetector.service.js';
+import { ConfirmationDetectorService } from '../services/confirmationDetector.service.js';
 
 export const handleChat = async (req, res) => {
   const startTime = Date.now();
@@ -16,9 +18,51 @@ export const handleChat = async (req, res) => {
       return res.status(400).json({ error: 'Consulta requerida y válida.' });
     }
 
-    // Verificar si es un recordatorio
-    //const reminderResult = await reminderService.processMessage(userQuestion, sessionId);
+    // ========== DETECCIÓN DE EMERGENCIAS ==========
+    // Verificar si el usuario menciona una situación de emergencia
+    const emergencyDetection = EmergencyDetectorService.detectEmergency(userQuestion);
 
+    if (emergencyDetection.isEmergency) {
+      // Obtener user_id para registrar el evento
+      let userId = await SessionModel.getUserIdBySessionId(sessionId);
+      if (!userId) {
+        userId = 1;
+        await SessionModel.linkUserToSession(sessionId, userId);
+      }
+
+      // Registrar el evento de emergencia
+      EmergencyDetectorService.recordEmergencyEvent(
+        userId,
+        emergencyDetection.severity,
+        userQuestion,
+        emergencyDetection.keywords
+      );
+
+      // Generar respuesta de alerta
+      const systemResponse = EmergencyDetectorService.generateEmergencyResponse(emergencyDetection.severity);
+
+      // Generar audio si se solicita
+      let audioUrl = null;
+      if (generateAudio) {
+        try {
+          audioUrl = await TTSService.generateSpeech(systemResponse);
+        } catch (audioError) {
+          console.error('Error generando audio:', audioError);
+        }
+      }
+
+      // Retornar alerta de emergencia
+      return res.json({
+        systemResponse,
+        audioUrl,
+        isEmergency: true,
+        emergencySeverity: emergencyDetection.severity,
+        emergencyKeywords: emergencyDetection.keywords,
+      });
+    }
+    // ========== FIN DETECCIÓN DE EMERGENCIAS ==========
+
+    // Verificar si es un recordatorio
     const reminderResult = await ReminderService.processMessage(userQuestion, sessionId);
 
     let systemResponse;
@@ -32,20 +76,68 @@ export const handleChat = async (req, res) => {
       if (generateAudio) {
         try {
           audioUrl = await TTSService.generateSpeech(systemResponse);
-          //audioUrl = await ttsService.generateSpeech(systemResponse);
         } catch (audioError) {
           console.error('Error generando audio:', audioError);
         }
       }
     } else {
+      // ========== NUEVA LÓGICA: CONTEXTO PERSISTENTE + CONFIRMACIÓN ==========
+
+      // [PASO 1] Obtener user_id desde session_id
+      let userId = await SessionModel.getUserIdBySessionId(sessionId);
+
+      if (!userId) {
+        userId = 1;
+        await SessionModel.linkUserToSession(sessionId, userId);
+        console.log(`✅ Sesión ${sessionId} vinculada a usuario ${userId}`);
+      }
+
+      // [PASO 2] Obtener perfil actual del usuario
+      const userProfile = await UserProfileService.getProfile(userId);
+      console.log('📋 Perfil actual del usuario:', userProfile);
+
+      // [PASO 3] ⭐ NUEVA LÓGICA: DETECCIÓN DE CONFIRMACIÓN
+      const confirmationResult = await ConfirmationDetectorService.processMessage(userQuestion, sessionId);
+
+      // Usar el mensaje enriquecido si es confirmación/negación
+      let processedQuestion = confirmationResult.enrichedMessage;
+      console.log(`📨 Pregunta procesada: "${processedQuestion}"`);
+
+      // [PASO 4] Extraer información nueva del mensaje
+      console.log('🔍 Extrayendo información del mensaje:', processedQuestion);
+      const newInfo = await UserProfileService.extractContextFromMessage(processedQuestion, userProfile);
+      console.log('📊 Información extraída:', newInfo);
+      console.log('📊 ¿Hay información nueva?', Object.keys(newInfo).length > 0);
+
+      // [PASO 5] Si hay información nueva, actualizar el perfil en BD
+      if (newInfo && Object.keys(newInfo).length > 0) {
+        console.log('💾 Guardando perfil en BD con:', newInfo);
+        try {
+          const updatedProfile = await UserProfileService.updateProfile(userId, newInfo);
+          console.log('✅ Perfil actualizado en BD. Retornado:', updatedProfile);
+
+          // ⭐ ACTUALIZAR EL PERFIL EN MEMORIA PARA USARLO EN ESTE REQUEST
+          Object.assign(userProfile, updatedProfile);
+          console.log('✅ Perfil actualizado en memoria:', userProfile);
+        } catch (error) {
+          console.error('❌ Error actualizando perfil:', error);
+        }
+      } else {
+        console.log('⚠️ No hay información nueva para guardar');
+      }
+
+      // [PASO 6] Enriquecer el prompt con el contexto del usuario
+      const enrichedPrompt = UserProfileService.enrichPromptWithContext(processedQuestion, userProfile);
+
+      // ========== FIN DE NUEVA LÓGICA ==========
+
       // No es un recordatorio, procesar normalmente con RAG
-      systemResponse = await ChatService.processQuestion(userQuestion, sessionId);
+      systemResponse = await ChatService.processQuestion(enrichedPrompt, sessionId);
       const systemResponseTime = Date.now() - startTime;
 
       // Generar audio si se solicita
       if (generateAudio) {
         try {
-          //audioUrl = await ttsService.generateSpeech(systemResponse);
           audioUrl = await TTSService.generateSpeech(systemResponse);
         } catch (audioError) {
           console.error('Error generando audio:', audioError);
@@ -77,6 +169,241 @@ export const handleChat = async (req, res) => {
     res.status(500).json({ error: 'Error interno del servidor.' });
   }
 };
+////BEFORE CONFIRMATION DETECTOR
+// import ChatService from '../services/chat.service.js';
+// import { MessageService } from '../services/message.service.js';
+// import { TTSService } from '../services/tts.service.js';
+// import { ReminderService } from '../services/reminder.service.js';
+// import { UserProfileService } from '../services/userProfile.service.js';
+// import { SessionModel } from '../models/session.model.js';
+// import { EmergencyDetectorService } from '../services/emergencyDetector.service.js';
+// import { ConfirmationDetectorService } from '../services/confirmationDetector.service.js';
+
+// export const handleChat = async (req, res) => {
+//   const startTime = Date.now();
+
+//   try {
+//     const { userQuestion, sessionId, generateAudio = false } = req.body;
+
+//     // Validación básica
+//     if (!userQuestion || typeof userQuestion !== 'string' || userQuestion.trim().length === 0) {
+//       return res.status(400).json({ error: 'Consulta requerida y válida.' });
+//     }
+
+//     // ========== DETECCIÓN DE EMERGENCIAS ==========
+//     // Verificar si el usuario menciona una situación de emergencia
+//     const emergencyDetection = EmergencyDetectorService.detectEmergency(userQuestion);
+
+//     if (emergencyDetection.isEmergency) {
+//       // Obtener user_id para registrar el evento
+//       let userId = await SessionModel.getUserIdBySessionId(sessionId);
+//       if (!userId) {
+//         userId = 1;
+//         await SessionModel.linkUserToSession(sessionId, userId);
+//       }
+
+//       // Registrar el evento de emergencia
+//       EmergencyDetectorService.recordEmergencyEvent(
+//         userId,
+//         emergencyDetection.severity,
+//         userQuestion,
+//         emergencyDetection.keywords
+//       );
+
+//       // Generar respuesta de alerta
+//       const systemResponse = EmergencyDetectorService.generateEmergencyResponse(emergencyDetection.severity);
+
+//       // Generar audio si se solicita
+//       let audioUrl = null;
+//       if (generateAudio) {
+//         try {
+//           audioUrl = await TTSService.generateSpeech(systemResponse);
+//         } catch (audioError) {
+//           console.error('Error generando audio:', audioError);
+//         }
+//       }
+
+//       // Retornar alerta de emergencia
+//       return res.json({
+//         systemResponse,
+//         audioUrl,
+//         isEmergency: true,
+//         emergencySeverity: emergencyDetection.severity,
+//         emergencyKeywords: emergencyDetection.keywords,
+//       });
+//     }
+//     // ========== FIN DETECCIÓN DE EMERGENCIAS ==========
+
+//     // Verificar si es un recordatorio
+//     const reminderResult = await ReminderService.processMessage(userQuestion, sessionId);
+
+//     let systemResponse;
+//     let audioUrl = null;
+
+//     if (reminderResult && reminderResult.isReminder) {
+//       // Es un recordatorio, usar el mensaje de confirmación
+//       systemResponse = reminderResult.message;
+
+//       // Generar audio si se solicita
+//       if (generateAudio) {
+//         try {
+//           audioUrl = await TTSService.generateSpeech(systemResponse);
+//         } catch (audioError) {
+//           console.error('Error generando audio:', audioError);
+//         }
+//       }
+//     } else {
+//       // ========== NUEVA LÓGICA: CONTEXTO PERSISTENTE ==========
+
+//       // [PASO 1] Obtener user_id desde session_id
+//       // Para usuario único en hackathon, asumimos user_id = 1
+//       // En producción, esto vendría del token JWT
+//       let userId = await SessionModel.getUserIdBySessionId(sessionId);
+
+//       if (!userId) {
+//         // Primera conexión: vincular session_id con user_id (usuario único = 1)
+//         userId = 1;
+//         await SessionModel.linkUserToSession(sessionId, userId);
+//         console.log(`✅ Sesión ${sessionId} vinculada a usuario ${userId}`);
+//       }
+
+//       // [PASO 2] Obtener perfil actual del usuario
+//       const userProfile = await UserProfileService.getProfile(userId);
+//       console.log('📋 Perfil actual del usuario:', userProfile);
+
+//       // [PASO 3] Extraer información nueva del mensaje
+//       const newInfo = await UserProfileService.extractContextFromMessage(userQuestion, userProfile);
+
+//       // [PASO 4] Si hay información nueva, actualizar el perfil en BD
+//       if (newInfo && Object.keys(newInfo).length > 0) {
+//         await UserProfileService.updateProfile(userId, newInfo);
+//         console.log('✅ Perfil actualizado con nueva información:', newInfo);
+//       }
+
+//       // [PASO 5] Enriquecer el prompt con el contexto del usuario
+//       const enrichedPrompt = UserProfileService.enrichPromptWithContext(userQuestion, userProfile);
+
+//       // ========== FIN DE NUEVA LÓGICA ==========
+
+//       // No es un recordatorio, procesar normalmente con RAG
+//       systemResponse = await ChatService.processQuestion(enrichedPrompt, sessionId);
+//       const systemResponseTime = Date.now() - startTime;
+
+//       // Generar audio si se solicita
+//       if (generateAudio) {
+//         try {
+//           audioUrl = await TTSService.generateSpeech(systemResponse);
+//         } catch (audioError) {
+//           console.error('Error generando audio:', audioError);
+//         }
+//       }
+
+//       // Guardar mensaje si hay sessionId
+//       if (sessionId) {
+//         try {
+//           await MessageService.createMessage({
+//             session_id: sessionId,
+//             user_question: userQuestion.trim(),
+//             system_response: systemResponse,
+//             system_response_time: systemResponseTime,
+//           });
+//         } catch (error) {
+//           console.error('Error guardando mensaje:', error);
+//         }
+//       }
+//     }
+
+//     res.json({
+//       systemResponse,
+//       audioUrl,
+//       isReminder: reminderResult?.isReminder || false,
+//     });
+//   } catch (error) {
+//     console.error('Error en chat:', error);
+//     res.status(500).json({ error: 'Error interno del servidor.' });
+//   }
+// };
+
+////BEFORE TO CONTEXT PERSISTENT
+// import ChatService from '../services/chat.service.js';
+// import { MessageService } from '../services/message.service.js';
+// import { TTSService } from '../services/tts.service.js';
+// //import { ttsService } from '../services/tts.service.js';
+// //import { reminderService } from '../services/reminder.service.js'; // Nueva importación
+// import { ReminderService } from '../services/reminder.service.js';
+
+// export const handleChat = async (req, res) => {
+//   const startTime = Date.now();
+
+//   try {
+//     const { userQuestion, sessionId, generateAudio = false } = req.body;
+
+//     // Validación básica
+//     if (!userQuestion || typeof userQuestion !== 'string' || userQuestion.trim().length === 0) {
+//       return res.status(400).json({ error: 'Consulta requerida y válida.' });
+//     }
+
+//     // Verificar si es un recordatorio
+//     //const reminderResult = await reminderService.processMessage(userQuestion, sessionId);
+
+//     const reminderResult = await ReminderService.processMessage(userQuestion, sessionId);
+
+//     let systemResponse;
+//     let audioUrl = null;
+
+//     if (reminderResult && reminderResult.isReminder) {
+//       // Es un recordatorio, usar el mensaje de confirmación
+//       systemResponse = reminderResult.message;
+
+//       // Generar audio si se solicita
+//       if (generateAudio) {
+//         try {
+//           audioUrl = await TTSService.generateSpeech(systemResponse);
+//           //audioUrl = await ttsService.generateSpeech(systemResponse);
+//         } catch (audioError) {
+//           console.error('Error generando audio:', audioError);
+//         }
+//       }
+//     } else {
+//       // No es un recordatorio, procesar normalmente con RAG
+//       systemResponse = await ChatService.processQuestion(userQuestion, sessionId);
+//       const systemResponseTime = Date.now() - startTime;
+
+//       // Generar audio si se solicita
+//       if (generateAudio) {
+//         try {
+//           //audioUrl = await ttsService.generateSpeech(systemResponse);
+//           audioUrl = await TTSService.generateSpeech(systemResponse);
+//         } catch (audioError) {
+//           console.error('Error generando audio:', audioError);
+//         }
+//       }
+
+//       // Guardar mensaje si hay sessionId
+//       if (sessionId) {
+//         try {
+//           await MessageService.createMessage({
+//             session_id: sessionId,
+//             user_question: userQuestion.trim(),
+//             system_response: systemResponse,
+//             system_response_time: systemResponseTime,
+//           });
+//         } catch (error) {
+//           console.error('Error guardando mensaje:', error);
+//         }
+//       }
+//     }
+
+//     res.json({
+//       systemResponse,
+//       audioUrl,
+//       isReminder: reminderResult?.isReminder || false,
+//     });
+//   } catch (error) {
+//     console.error('Error en chat:', error);
+//     res.status(500).json({ error: 'Error interno del servidor.' });
+//   }
+// };
 
 ////PREVIO A REMINDER
 // import { ChatService } from '../services/chat.service.js';

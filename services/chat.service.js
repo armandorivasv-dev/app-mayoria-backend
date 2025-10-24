@@ -65,16 +65,23 @@ class ChatService {
       // 1. Buscar en la base de conocimiento usando el RAG existente
       const searchResult = await searcher.search(userQuestion, searchConfig);
 
-      // 2. Si no hay resultados relevantes, usar el fallback
+      // 2. Si no hay resultados relevantes en RAG, usar LLM como fallback
       if (searchResult === CHAT_MESSAGES_CONFIG.FALLBACK) {
-        return searchResult;
+        console.log('⚠️ No encontrado en RAG, usando LLM como fallback');
+        try {
+          // Generar respuesta con LLM sin contexto RAG
+          const response = await LLMService.generateResponse(userQuestion, sessionId, '');
+          return response;
+        } catch (llmError) {
+          console.error('Error generando respuesta con LLM fallback:', llmError);
+          return CHAT_MESSAGES_CONFIG.FALLBACK;
+        }
       }
 
       // 3. Usar el resultado del RAG como contexto para el LLM
       try {
         // Generar respuesta con el LLM usando el contexto del RAG
         const response = await LLMService.generateResponse(userQuestion, sessionId, searchResult);
-        //const response = await llmService.generateResponse(userQuestion, sessionId, searchResult);
         return response;
       } catch (llmError) {
         console.error('Error generando respuesta con LLM:', llmError);

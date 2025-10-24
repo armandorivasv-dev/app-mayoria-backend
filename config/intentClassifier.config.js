@@ -6,6 +6,13 @@ export const INTENT_CLASSIFIER_CONFIG = {
   // Valores más altos = más precisión pero menos cobertura
   confidenceThreshold: 0.75,
 
+  // ========== KEYWORDS CENTRALIZADAS ==========
+  // Estas keywords son usadas por:
+  // - IntentClassifierService: para clasificar si es recordatorio
+  // - EntityExtractorService: para extraer título del recordatorio
+  // NO DUPLICAR EN OTROS ARCHIVOS
+  // ==========================================
+
   // Palabras clave para aumentar la confianza en la detección
   reminderKeywords: [
     'recuérdame',

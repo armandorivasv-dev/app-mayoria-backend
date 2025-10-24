@@ -133,6 +133,17 @@ export class SessionModel {
     const query = `UPDATE chat_sessions SET ${setClause} WHERE session_id = $1 RETURNING *`;
     return executeQuery(query, [sessionId, ...values]);
   };
+
+  static linkUserToSession = async (sessionId, userId) => {
+    const query = 'UPDATE chat_sessions SET user_id = $2 WHERE session_id = $1 RETURNING *';
+    return executeQuery(query, [sessionId, userId]);
+  };
+
+  static getUserIdBySessionId = async (sessionId) => {
+    const query = 'SELECT user_id FROM chat_sessions WHERE session_id = $1';
+    const result = await executeQuery(query, [sessionId]);
+    return result[0]?.user_id || null;
+  };
 }
 
 // import { executeQuery } from '../config/database.js';

@@ -12,5 +12,79 @@
     "title": "Programa Vínculos",
     "content": "El Programa Vínculos es una iniciativa gubernamental que brinda apoyo psicosocial y acompañamiento a adultos mayores en situación de vulnerabilidad. Ofrece visitas domiciliarias, talleres grupales, y conecta a los beneficiarios con la red de servicios y beneficios sociales disponibles. Para participar, los adultos mayores deben tener 65 años o más, vivir solos o con otra persona mayor, y pertenecer al 40% más vulnerable según el Registro Social de Hogares. El programa dura 24 meses y es completamente gratuito.",
     "keywords": ["programa", "apoyo", "acompañamiento", "adulto mayor", "vulnerabilidad", "gratuito", "talleres"]
+  },
+  {
+    "id": "diabetes-definicion",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "¿Qué es la Diabetes? Tipos y Síntomas",
+    "content": "La diabetes es una enfermedad crónica que afecta cómo el cuerpo procesa la glucosa (azúcar en la sangre). Existen dos tipos principales: Diabetes Tipo 1, donde el páncreas no produce insulina, y Diabetes Tipo 2, donde el cuerpo no usa la insulina correctamente. Los síntomas incluyen sed excesiva, micción frecuente, fatiga, visión borrosa y heridas que cicatrizan lentamente. En adultos mayores, los síntomas pueden ser menos evidentes. La diabetes tipo 2 es más común en personas mayores de 65 años. El diagnóstico se realiza mediante análisis de sangre que miden los niveles de glucosa en ayunas o la prueba de tolerancia a la glucosa.",
+    "keywords": ["diabetes", "glucosa", "insulina", "tipo 1", "tipo 2", "síntomas", "enfermedad crónica", "páncreas"]
+  },
+  {
+    "id": "diabetes-alimentacion",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Alimentación y Dieta para Diabéticos",
+    "content": "Una alimentación adecuada es fundamental para controlar la diabetes. Se recomienda consumir alimentos ricos en fibra como verduras, frutas (manzana, pera, naranja), legumbres y granos integrales. Evitar alimentos con alto contenido de azúcar refinado, bebidas azucaradas, dulces y postres. Las proteínas magras como pollo, pescado y huevos son excelentes opciones. Los lácteos deben ser bajos en grasa. Es importante mantener horarios regulares de comidas y controlar las porciones. Para adultos mayores, se recomienda comer 5-6 veces al día en pequeñas porciones para mantener estables los niveles de glucosa. Consultar con un nutricionista es fundamental para personalizar la dieta según necesidades individuales.",
+    "keywords": ["diabetes", "alimentación", "dieta", "glucosa", "comida", "nutrición", "alimentos", "azúcar"]
+  },
+  {
+    "id": "diabetes-medicamentos",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Medicamentos para la Diabetes",
+    "content": "Los medicamentos para la diabetes ayudan a controlar los niveles de glucosa en sangre. Los principales tipos son: Metformina, que reduce la producción de glucosa en el hígado; Sulfonilureas, que estimulan el páncreas a producir más insulina; Inhibidores de la DPP-4, que ayudan al páncreas a liberar insulina cuando es necesario; y la Insulina, que se inyecta cuando otros medicamentos no son suficientes. Es crucial tomar los medicamentos exactamente como se prescriben, en los horarios indicados. Los adultos mayores deben revisar regularmente sus medicamentos con el médico para ajustar dosis si es necesario. Algunos medicamentos pueden interactuar con otros, por lo que es importante informar al médico sobre todos los medicamentos que se toman. Nunca suspender medicamentos sin consultar al médico.",
+    "keywords": [
+      "diabetes",
+      "medicamentos",
+      "metformina",
+      "insulina",
+      "tratamiento",
+      "glucosa",
+      "dosis",
+      "prescripción"
+    ]
+  },
+  {
+    "id": "diabetes-monitoreo",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Monitoreo de Glucosa y Valores Normales",
+    "content": "El monitoreo regular de la glucosa es esencial para controlar la diabetes. Los valores normales de glucosa en ayunas son entre 70-100 mg/dL. Después de comer, los valores deben estar entre 140-180 mg/dL. Para personas con diabetes, el objetivo es mantener la glucosa en ayunas entre 100-130 mg/dL y después de comer entre 140-180 mg/dL. Se recomienda medir la glucosa con un glucómetro en casa, especialmente antes de las comidas y antes de acostarse. Los adultos mayores deben aprender a usar correctamente el glucómetro y llevar un registro de las mediciones. Si los valores son muy altos (más de 250 mg/dL) o muy bajos (menos de 70 mg/dL), se debe contactar al médico inmediatamente. La prueba de HbA1c cada 3 meses indica el control promedio de glucosa en ese período.",
+    "keywords": ["diabetes", "glucosa", "monitoreo", "glucómetro", "valores normales", "HbA1c", "medición", "control"]
+  },
+  {
+    "id": "diabetes-ejercicio",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Ejercicio y Actividad Física para Diabéticos",
+    "content": "La actividad física regular ayuda a controlar los niveles de glucosa y mejora la salud general. Se recomienda realizar al menos 150 minutos de actividad moderada por semana, como caminar, nadar o ciclismo. Para adultos mayores con diabetes, es importante comenzar lentamente y aumentar gradualmente la intensidad. Ejercicios de fuerza 2-3 veces por semana ayudan a mantener la masa muscular. Antes de iniciar un programa de ejercicio, consultar con el médico. Es importante comer un refrigerio antes del ejercicio si es prolongado para evitar hipoglucemia. Después del ejercicio, medir la glucosa para ver cómo responde el cuerpo. Actividades simples como caminar después de las comidas ayuda a reducir picos de glucosa. El ejercicio también mejora la circulación y reduce el riesgo de complicaciones cardiovasculares.",
+    "keywords": ["diabetes", "ejercicio", "actividad física", "glucosa", "caminar", "deporte", "salud", "movimiento"]
+  },
+  {
+    "id": "diabetes-complicaciones",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Complicaciones de la Diabetes: Qué Vigilar",
+    "content": "La diabetes no controlada puede causar complicaciones graves. Las complicaciones a largo plazo incluyen: Neuropatía diabética (daño a los nervios que causa entumecimiento y dolor en pies y manos), Retinopatía diabética (daño a los ojos que puede causar ceguera), Nefropatía diabética (daño a los riñones), Enfermedad cardiovascular (infarto, accidente cerebrovascular), Pie diabético (úlceras y posible amputación). Los adultos mayores tienen mayor riesgo de complicaciones. Es importante vigilar los pies diariamente buscando heridas, cambios de color o temperatura. Revisar la vista regularmente. Mantener la presión arterial controlada. Realizar análisis de orina y sangre periódicamente. Cualquier síntoma nuevo debe ser reportado al médico inmediatamente. El control adecuado de la glucosa, presión arterial y colesterol reduce significativamente el riesgo de complicaciones.",
+    "keywords": [
+      "diabetes",
+      "complicaciones",
+      "neuropatía",
+      "retinopatía",
+      "riñones",
+      "corazón",
+      "pie diabético",
+      "riesgo"
+    ]
+  },
+  {
+    "id": "diabetes-recursos",
+    "category": "salud",
+    "subcategory": "diabetes",
+    "title": "Recursos y Apoyo para Personas con Diabetes",
+    "content": "Existen múltiples recursos disponibles para personas con diabetes. En Chile, el Sistema de Salud Pública (FONASA) cubre medicamentos y atención médica para diabéticos. Los Centros de Salud Familiar (CESFAM) ofrecen programas de educación sobre diabetes. Organizaciones como la Federación Latinoamericana de Diabetes proporcionan información y apoyo. Se recomienda participar en grupos de apoyo con otras personas diabéticas para compartir experiencias. Los adultos mayores pueden acceder a programas especiales de atención integral. Es importante tener un equipo de salud que incluya médico, nutricionista y enfermera especializada en diabetes. Líneas telefónicas de atención al paciente están disponibles para resolver dudas. Aplicaciones móviles pueden ayudar a registrar glucosa, medicamentos y comidas. La educación continua sobre diabetes es fundamental para el manejo efectivo de la enfermedad.",
+    "keywords": ["diabetes", "recursos", "apoyo", "FONASA", "CESFAM", "grupos", "educación", "ayuda"]
   }
 ]
