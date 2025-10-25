@@ -133,6 +133,9 @@ export class HealthMonitoringAgentService {
     }
   }
 
+  // ⭐ ELIMINADO: generateConsolidatedHealthAlert - No se usa en frontend
+  // Se mantiene generateProactiveAlert que SÍ se usa
+
   /**
    * Generar alerta proactiva basada en patrones detectados
    *
@@ -264,21 +267,28 @@ export class HealthMonitoringAgentService {
   }
 
   /**
-   * Obtener recomendaciones personalizadas basadas en patrones
+   * Obtener recomendaciones personalizadas basadas en síntomas recientes y condiciones médicas
    *
-   * @param {Object} patterns - Patrones detectados
+   * @param {Object} patterns - Patrones detectados (puede estar vacío)
    * @param {Object} userProfile - Perfil del usuario
    * @returns {Array} - Lista de recomendaciones
    */
-  static async getPersonalizedRecommendations(patterns, userProfile = {}) {
+  static async getPersonalizedRecommendations(patterns = {}, userProfile = {}) {
     try {
       console.log('💡 [HealthMonitoringAgent] Generando recomendaciones personalizadas...');
+      console.log('💡 [HealthMonitoringAgent] patterns:', patterns);
+      console.log('💡 [HealthMonitoringAgent] userProfile:', userProfile);
 
       const recommendations = [];
 
-      // [1] Recomendaciones basadas en síntomas frecuentes
-      if (patterns.frequentSymptoms.length > 0) {
+      // ⭐ CORRECCIÓN: Si patterns está vacío o no tiene frequentSymptoms,
+      // usar recomendaciones basadas SOLO en condiciones médicas
+      const hasFrequentSymptoms = patterns.frequentSymptoms && patterns.frequentSymptoms.length > 0;
+
+      // [1] Recomendaciones basadas en síntomas frecuentes (si existen)
+      if (hasFrequentSymptoms) {
         const topSymptom = patterns.frequentSymptoms[0].symptom;
+        console.log('💡 [HealthMonitoringAgent] Síntoma más frecuente:', topSymptom);
 
         if (topSymptom.includes('cansancio') || topSymptom.includes('fatiga')) {
           recommendations.push(
@@ -303,10 +313,18 @@ export class HealthMonitoringAgentService {
             '⚠️ Evita cambios bruscos de posición'
           );
         }
+
+        if (topSymptom.includes('hormigueo') || topSymptom.includes('neuropatía')) {
+          recommendations.push(
+            '🧘 Practica técnicas de relajación',
+            '🏃 Realiza ejercicios suaves regularmente',
+            '📞 Contacta a tu médico para evaluación'
+          );
+        }
       }
 
-      // [2] Recomendaciones basadas en condiciones médicas
-      if (userProfile.medical_conditions) {
+      // [2] Recomendaciones basadas en condiciones médicas (SIEMPRE se aplican)
+      if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
         if (userProfile.medical_conditions.some((c) => c.toLowerCase().includes('diabetes'))) {
           recommendations.push(
             '🩸 Mide tu glucosa regularmente',
@@ -324,7 +342,7 @@ export class HealthMonitoringAgentService {
         }
       }
 
-      // [3] Recomendación general
+      // [3] Recomendación general si no hay nada específico
       if (recommendations.length === 0) {
         recommendations.push(
           '📞 Consulta con tu médico regularmente',
@@ -334,6 +352,7 @@ export class HealthMonitoringAgentService {
       }
 
       console.log('✅ Recomendaciones generadas:', recommendations.length);
+      console.log('✅ Recomendaciones:', recommendations);
       return recommendations;
     } catch (error) {
       console.error('Error generando recomendaciones:', error);
