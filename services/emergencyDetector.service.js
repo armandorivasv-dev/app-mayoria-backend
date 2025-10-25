@@ -6,89 +6,53 @@
  * 2. Clasificar el nivel de severidad (bajo, medio, alto, crítico)
  * 3. Generar respuestas de alerta apropiadas
  * 4. Registrar eventos de emergencia
+ *
+ * ⭐ NOTA: Usa SEVERITY_KEYWORDS centralizado en decisionMaking.config.js
+ * ⭐ NOTA: Usa EMERGENCY_RESPONSES centralizado en decisionMaking.config.js
+ * ⭐ NOTA: Usa SEVERITY_LEVEL_MAP centralizado en decisionMaking.config.js
  */
 
-export class EmergencyDetectorService {
-  // Palabras clave por nivel de severidad
-  static EMERGENCY_KEYWORDS = {
-    CRITICAL: {
-      keywords: [
-        'pecho',
-        'infarto',
-        'ataque cardíaco',
-        'no puedo respirar',
-        'asfixia',
-        'ahogo',
-        'pérdida de conciencia',
-        'desmayo',
-        'convulsión',
-        'sangrado abundante',
-        'hemorragia',
-        'envenenamiento',
-        'sobredosis',
-      ],
-      severity: 'CRITICAL',
-    },
-    HIGH: {
-      keywords: [
-        'caída',
-        'fractura',
-        'golpe fuerte',
-        'herida profunda',
-        'sangrado',
-        'fiebre muy alta',
-        'dolor intenso',
-        'quemadura',
-        'reacción alérgica',
-        'anafilaxia',
-      ],
-      severity: 'HIGH',
-    },
-    MEDIUM: {
-      keywords: [
-        'mareo',
-        'vértigo',
-        'náusea',
-        'vómito',
-        'dolor fuerte',
-        'fiebre',
-        'dificultad para respirar',
-        'palpitaciones',
-        'ansiedad severa',
-        'pánico',
-      ],
-      severity: 'MEDIUM',
-    },
-    LOW: {
-      keywords: ['me siento mal', 'no me siento bien', 'cansancio', 'fatiga', 'dolor leve', 'malestar'],
-      severity: 'LOW',
-    },
-  };
+import { DECISION_MAKING_CONFIG } from '../config/decisionMaking.config.js';
 
+export class EmergencyDetectorService {
+  /**
+   * Detectar emergencia en el mensaje del usuario
+   * Usa SEVERITY_KEYWORDS centralizado del config
+   *
+   * @param {string} message - Mensaje del usuario
+   * @returns {Object} - { isEmergency, severity, keywords, message }
+   */
   static detectEmergency(message) {
     try {
       const lowerMessage = message.toLowerCase();
       let detectedSeverity = null;
       let detectedKeywords = [];
 
-      for (const [level, config] of Object.entries(this.EMERGENCY_KEYWORDS)) {
-        for (const keyword of config.keywords) {
+      // ⭐ Usar SEVERITY_KEYWORDS centralizado del config
+      const { SEVERITY_KEYWORDS } = DECISION_MAKING_CONFIG;
+
+      // Iterar sobre cada nivel de severidad
+      for (const [level, keywords] of Object.entries(SEVERITY_KEYWORDS)) {
+        for (const keyword of keywords) {
           if (lowerMessage.includes(keyword)) {
             detectedKeywords.push(keyword);
-            if (
-              !detectedSeverity ||
-              this._getSeverityLevel(config.severity) > this._getSeverityLevel(detectedSeverity)
-            ) {
-              detectedSeverity = config.severity;
+            // Mantener la severidad más alta detectada
+            if (!detectedSeverity || this._getSeverityLevel(level) > this._getSeverityLevel(detectedSeverity)) {
+              detectedSeverity = level;
             }
           }
         }
       }
 
-      const isEmergency = detectedSeverity !== null;
+      // ⭐ CORRECCIÓN: Solo CRITICAL y HIGH son emergencias reales
+      // LOW y MEDIUM se procesan en DecisionMakingAgent
+      const isEmergency = detectedSeverity === 'CRITICAL' || detectedSeverity === 'HIGH';
 
       if (isEmergency) {
         console.log(`🚨 EMERGENCIA DETECTADA - Severidad: ${detectedSeverity}`);
+        console.log(`   Palabras clave: ${detectedKeywords.join(', ')}`);
+      } else if (detectedSeverity) {
+        console.log(`⚠️ Síntoma detectado (NO emergencia) - Severidad: ${detectedSeverity}`);
         console.log(`   Palabras clave: ${detectedKeywords.join(', ')}`);
       }
 
@@ -109,70 +73,42 @@ export class EmergencyDetectorService {
     }
   }
 
+  /**
+   * Generar respuesta de emergencia basada en severidad
+   * Usa EMERGENCY_RESPONSES centralizado del config
+   *
+   * @param {string} severity - Nivel de severidad (CRITICAL, HIGH, MEDIUM, LOW)
+   * @returns {string} - Respuesta formateada
+   */
   static generateEmergencyResponse(severity) {
-    const responses = {
-      CRITICAL: `🚨 ¡ALERTA CRÍTICA! ¡Esto es una emergencia!
-
-⚠️ LLAMA INMEDIATAMENTE AL 911 (o al número de emergencias de tu país)
-
-📞 Si no puedes hablar, intenta:
-- Presionar botones del teléfono
-- Usar mensajes de texto
-- Pedir ayuda a alguien cerca
-
-🏥 Describe tu situación al operador de emergencias.
-No cuelgues hasta que te indiquen que lo hagas.`,
-
-      HIGH: `⚠️ ¡ALERTA IMPORTANTE!
-
-Esta situación requiere atención médica urgente.
-
-📞 LLAMA AL 911 o acude a la sala de emergencias más cercana.
-
-🚗 Si no puedes conducir:
-- Llama a una ambulancia
-- Pide ayuda a un familiar o vecino
-- No esperes, busca ayuda médica YA
-
-💊 Mientras esperas:
-- Mantente en un lugar seguro
-- Avisa a alguien de tu situación`,
-
-      MEDIUM: `⚠️ ALERTA DE SALUD
-
-Tu situación requiere atención médica.
-
-📞 Te recomiendo:
-- Llamar a tu médico
-- Ir a una clínica u hospital
-- Si empeora, llama al 911
-
-💡 Mientras tanto:
-- Descansa en un lugar cómodo
-- Bebe agua si es posible
-- Evita actividades extenuantes`,
-
-      LOW: `ℹ️ INFORMACIÓN DE SALUD
-
-Te recomiendo:
-- Descansar adecuadamente
-- Mantenerte hidratado
-- Si los síntomas persisten, consulta a un médico`,
-    };
-
-    return responses[severity] || responses.LOW;
+    // ⭐ Usar EMERGENCY_RESPONSES centralizado del config
+    const { EMERGENCY_RESPONSES } = DECISION_MAKING_CONFIG;
+    return EMERGENCY_RESPONSES[severity] || EMERGENCY_RESPONSES.LOW;
   }
 
+  /**
+   * Obtener nivel numérico de severidad para comparaciones
+   * Usa SEVERITY_LEVEL_MAP centralizado del config
+   *
+   * @private
+   * @param {string} severity - Nivel de severidad
+   * @returns {number} - Número de severidad (4=CRITICAL, 3=HIGH, 2=MEDIUM, 1=LOW)
+   */
   static _getSeverityLevel(severity) {
-    const levels = {
-      CRITICAL: 4,
-      HIGH: 3,
-      MEDIUM: 2,
-      LOW: 1,
-    };
-    return levels[severity] || 0;
+    // ⭐ Usar SEVERITY_LEVEL_MAP centralizado del config
+    const { SEVERITY_LEVEL_MAP } = DECISION_MAKING_CONFIG;
+    return SEVERITY_LEVEL_MAP[severity] || 0;
   }
 
+  /**
+   * Registrar evento de emergencia
+   *
+   * @param {number} userId - ID del usuario
+   * @param {string} severity - Nivel de severidad
+   * @param {string} message - Mensaje original
+   * @param {Array} keywords - Palabras clave detectadas
+   * @returns {Object} - Evento registrado
+   */
   static recordEmergencyEvent(userId, severity, message, keywords) {
     const event = {
       userId,

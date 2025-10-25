@@ -16,6 +16,17 @@ export class MessageModel {
     return executeQuery(query, [sessionId]);
   };
 
+  static findByUserId = async (userId, limit = 50) => {
+    const query = `
+      SELECT cm.* FROM chat_messages cm
+      INNER JOIN chat_sessions cs ON cm.session_id = cs.session_id
+      WHERE cs.user_id = $1
+      ORDER BY cm.created_at ASC
+      LIMIT $2
+    `;
+    return executeQuery(query, [userId, limit]);
+  };
+
   static getMessages = async (options = {}) => {
     const { filters = {}, sortBy = 'created_at', sortDir = 'desc', page = 0, rowsPerPage = 10 } = options;
 
@@ -87,6 +98,19 @@ export class MessageModel {
     LIMIT $2
   `;
     const values = [sessionId, limit];
+    const result = await executeQuery(query, values);
+    return result?.reverse() ?? []; // Invertir para orden cronológico
+  };
+
+  static getMessagesByUserId = async (userId, limit = 5) => {
+    const query = `
+    SELECT cm.* FROM chat_messages cm
+    INNER JOIN chat_sessions cs ON cm.session_id = cs.session_id
+    WHERE cs.user_id = $1
+    ORDER BY cm.created_at DESC
+    LIMIT $2
+  `;
+    const values = [userId, limit];
     const result = await executeQuery(query, values);
     return result?.reverse() ?? []; // Invertir para orden cronológico
   };
