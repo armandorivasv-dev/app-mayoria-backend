@@ -10,8 +10,11 @@ DELETE FROM reminders;
 -- Limpiar tabla health_metrics (si ya existe)
 DELETE FROM health_metrics;
 
+DELETE FROM diet_tracking;
+
 -- Resetear secuencias
 ALTER SEQUENCE chat_messages_id_seq RESTART WITH 1;
 ALTER SEQUENCE chat_sessions_id_seq RESTART WITH 1;
 ALTER SEQUENCE reminders_id_seq RESTART WITH 1;
 ALTER SEQUENCE health_metrics_id_seq RESTART WITH 1;
+ALTER SEQUENCE diet_tracking_id_seq RESTART WITH 1;

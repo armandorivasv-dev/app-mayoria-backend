@@ -284,10 +284,27 @@ export class DecisionMakingAgentService {
 
         if (frequentSymptoms.length > 0) {
           result.frequentSymptoms = frequentSymptoms;
-          result.message = `🔔 Detectamos un patrón: ${frequentSymptoms
-            .map((s) => s.symptom)
-            .join(', ')} reportado múltiples veces.`;
+
+          // ⭐ CORRECCIÓN: Construir mensaje que incluya síntomas frecuentes + síntoma actual
+          const frequentSymptomNames = frequentSymptoms.map((s) => s.symptom).join(', ');
+          const currentSymptoms = analysis.symptoms.join(', ');
+
+          // Si el síntoma actual NO está en los frecuentes, agregarlo al mensaje
+          const isCurrentSymptomFrequent = frequentSymptoms.some((fs) =>
+            analysis.symptoms.some((cs) => cs.toLowerCase().includes(fs.symptom.toLowerCase()))
+          );
+
+          if (isCurrentSymptomFrequent) {
+            // El síntoma actual ya está en los frecuentes
+            result.message = `🔔 Detectamos un patrón: ${frequentSymptomNames} reportado múltiples veces.`;
+          } else {
+            // El síntoma actual es NUEVO, mostrar ambos
+            result.message = `🔔 Detectamos: ${currentSymptoms} (síntoma actual) + patrón histórico: ${frequentSymptomNames}.`;
+          }
+
           console.log('🔔 Patrón detectado:', frequentSymptoms);
+          console.log('🔔 Síntoma actual:', currentSymptoms);
+          console.log('🔔 Mensaje generado:', result.message);
         }
       }
 

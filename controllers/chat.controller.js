@@ -212,7 +212,11 @@ export const handleChat = async (req, res) => {
         console.log('🔔 [chat.controller] Agente detectó síntoma importante - Iniciando monitoreo');
 
         // Ejecutar monitoreo de salud
-        healthMonitoring = await HealthMonitoringAgentService.monitorUserHealth(userId, sessionId);
+        healthMonitoring = await HealthMonitoringAgentService.monitorUserHealth(
+          userId,
+          sessionId,
+          agentResult.analysis.symptoms // ← Pasar síntomas actuales
+        );
 
         if (healthMonitoring.monitored && healthMonitoring.alert.hasAlert) {
           agentAlert = healthMonitoring.alert;

@@ -141,11 +141,14 @@ export class HealthMonitoringAgentService {
    *
    * @param {Object} patterns - Patrones detectados
    * @param {Object} userProfile - Perfil del usuario
+   * @param {Array} currentSymptoms - Síntomas actuales reportados por el usuario (NUEVO)
    * @returns {Promise<Object>} - Alerta generada
    */
-  static async generateProactiveAlert(patterns, userProfile = {}) {
+  static async generateProactiveAlert(patterns, userProfile = {}, currentSymptoms = []) {
     try {
       console.log('🔔 [HealthMonitoringAgent] Generando alerta proactiva...');
+      console.log('🔔 [DEBUG] currentSymptoms recibidos:', currentSymptoms);
+      console.log('🔔 [DEBUG] patterns.frequentSymptoms:', patterns.frequentSymptoms);
 
       const alert = {
         hasAlert: false,
@@ -161,15 +164,32 @@ export class HealthMonitoringAgentService {
         return alert;
       }
 
-      // [1] Obtener síntoma más frecuente
-      const topSymptom = patterns.frequentSymptoms[0];
-      const symptomName = topSymptom.symptom;
-      const frequency = topSymptom.frequency;
+      // [1] Priorizar síntoma ACTUAL sobre síntomas históricos
+      let symptomName = '';
+      let frequency = 0;
+      
+      // ⭐ CORRECCIÓN: Si hay síntoma actual, usarlo primero
+      if (currentSymptoms.length > 0) {
+        symptomName = currentSymptoms[0];
+        // Buscar si este síntoma está en los frecuentes para obtener su frecuencia
+        const matchingFrequent = patterns.frequentSymptoms.find(fs =>
+          fs.symptom.toLowerCase() === symptomName.toLowerCase()
+        );
+        frequency = matchingFrequent ? matchingFrequent.frequency : 1;
+        console.log(`🔔 Usando síntoma ACTUAL: "${symptomName}" (frecuencia: ${frequency})`);
+        console.log(`🔔 [DEBUG] matchingFrequent:`, matchingFrequent);
+      } else {
+        // Si no hay síntoma actual, usar el más frecuente del historial
+        const topSymptom = patterns.frequentSymptoms[0];
+        symptomName = topSymptom.symptom;
+        frequency = topSymptom.frequency;
+        console.log(`🔔 Usando síntoma HISTÓRICO: "${symptomName}" (frecuencia: ${frequency})`);
+      }
 
       // [2] Construir mensaje de alerta
       alert.hasAlert = true;
-      // ⭐ NOTA: Solo mostrar alerta si hay patrón real (3+ menciones en historial)
-      alert.message = `🔔 Notamos que reportas "${symptomName}" frecuentemente (${frequency} veces en el historial). `;
+      // ⭐ NOTA: Mostrar síntoma actual si existe, sino síntoma histórico
+      alert.message = `🔔 Notamos que reportas "${symptomName}" frecuentemente (${frequency} veces). `;
 
       // [3] Agregar contexto basado en condiciones médicas
       if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
@@ -217,7 +237,7 @@ export class HealthMonitoringAgentService {
    * @param {number} sessionId - ID de la sesión (opcional)
    * @returns {Promise<Object>} - Resultado del monitoreo
    */
-  static async monitorUserHealth(userId, sessionId = null) {
+  static async monitorUserHealth(userId, sessionId = null, currentSymptoms = []) {
     try {
       console.log(`\n🏥 [HealthMonitoringAgent] Iniciando monitoreo de salud para usuario ${userId}...`);
 
@@ -241,7 +261,7 @@ export class HealthMonitoringAgentService {
       const patterns = await this.detectPatterns(conversationHistory, userProfile);
 
       // [4] Generar alerta si hay patrones
-      const alert = await this.generateProactiveAlert(patterns, userProfile);
+      const alert = await this.generateProactiveAlert(patterns, userProfile, currentSymptoms);
 
       // [5] Obtener métricas de salud
       const healthSummary = await HealthMetricsModel.getHealthSummary(userId);
@@ -356,6 +376,87 @@ export class HealthMonitoringAgentService {
       return recommendations;
     } catch (error) {
       console.error('Error generando recomendaciones:', error);
+      return [];
+    }
+  }
+
+  /**
+   * ⭐ NUEVO MÉTODO AUXILIAR: Generar recomendaciones consolidadas (sin duplicación)
+   * Combina recomendaciones por síntoma + recomendaciones por condición médica
+   * @private
+   */
+  static async _generateConsolidatedRecommendations(patterns, userProfile, symptomName) {
+    try {
+      const recommendations = [];
+      const addedRecommendations = new Set(); // Para evitar duplicados
+
+      // [1] Recomendaciones específicas por síntoma
+      if (symptomName.includes('cansancio') || symptomName.includes('fatiga')) {
+        recommendations.push(
+          '🛏️ Asegúrate de dormir 7-8 horas diarias',
+          '💧 Bebe al menos 2 litros de agua al día',
+          '🏃 Realiza actividad física ligera (caminar 30 min)'
+        );
+        addedRecommendations.add('glucosa');
+      }
+
+      if (symptomName.includes('dolor')) {
+        recommendations.push(
+          '🧘 Practica técnicas de relajación',
+          '🌡️ Aplica calor o frío según sea necesario',
+          '💊 Consulta con tu médico si persiste'
+        );
+      }
+
+      if (symptomName.includes('mareo') || symptomName.includes('vértigo')) {
+        recommendations.push(
+          '🪑 Siéntate o acuéstate si sientes mareo',
+          '🌬️ Respira profundamente y lentamente',
+          '⚠️ Evita cambios bruscos de posición'
+        );
+      }
+
+      if (symptomName.includes('hormigueo') || symptomName.includes('neuropatía')) {
+        recommendations.push(
+          '🧘 Practica técnicas de relajación',
+          '🏃 Realiza ejercicios suaves regularmente',
+          '📞 Contacta a tu médico para evaluación'
+        );
+      }
+
+      // [2] Recomendaciones por condición médica (SIEMPRE se aplican)
+      if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
+        if (userProfile.medical_conditions.some((c) => c.toLowerCase().includes('diabetes'))) {
+          // ⭐ EVITAR DUPLICACIÓN: Solo agregar si no está ya en la lista
+          if (!addedRecommendations.has('glucosa')) {
+            recommendations.push('🩸 Mide tu glucosa regularmente');
+            addedRecommendations.add('glucosa');
+          }
+          recommendations.push('🍎 Mantén una dieta balanceada', '⏰ Toma tus medicamentos a tiempo');
+        }
+
+        if (userProfile.medical_conditions.some((c) => c.toLowerCase().includes('hipertensión'))) {
+          recommendations.push(
+            '🧂 Reduce la ingesta de sal',
+            '🏃 Realiza ejercicio regularmente',
+            '😌 Maneja el estrés'
+          );
+        }
+      }
+
+      // [3] Recomendación general si no hay nada específico
+      if (recommendations.length === 0) {
+        recommendations.push(
+          '📞 Consulta con tu médico regularmente',
+          '📝 Mantén un registro de tus síntomas',
+          '💪 Cuida tu salud mental y física'
+        );
+      }
+
+      console.log('✅ Recomendaciones consolidadas generadas:', recommendations.length);
+      return recommendations;
+    } catch (error) {
+      console.error('Error generando recomendaciones consolidadas:', error);
       return [];
     }
   }

@@ -1,25 +1,194 @@
 [
   {
-    "id": "pension-basica-solidaria",
+    "id": "pension-garantizada-universal",
     "category": "beneficios",
-    "title": "Pensión Básica Solidaria",
-    "content": "La Pensión Básica Solidaria (PBS) es un beneficio económico mensual para personas que no tienen derecho a pensión en algún régimen previsional. Existen dos tipos: PBS de Vejez para personas mayores de 65 años y PBS de Invalidez para personas entre 18 y 65 años con discapacidad. Para acceder, debe pertenecer al 60% más vulnerable de la población según el Registro Social de Hogares. El monto actual es de aproximadamente $193.000 pesos chilenos mensuales.",
-    "keywords": ["pensión", "subsidio", "vejez", "adulto mayor", "beneficio", "económico", "mensual"]
+    "subcategory": "pensiones-solidarias",
+    "title": "Pensión Garantizada Universal (PGU)",
+    "content": "La Pensión Garantizada Universal es un beneficio económico mensual del Estado que reemplazó desde febrero 2022 a la Pensión Básica Solidaria y el Aporte Previsional Solidario. Con la Reforma de Pensiones aprobada en enero 2025 y publicada en marzo 2025 (Ley 21.735), el monto aumentó gradualmente. Desde septiembre 2025, los adultos mayores de 82 años o más reciben $250.000 mensuales, mientras que los beneficiarios entre 65 y 81 años reciben $224.004. El aumento se aplicará por etapas: mayores de 82 años desde septiembre 2025, mayores de 75 años desde septiembre 2026, y todos los beneficiarios de 65 años o más desde septiembre 2027. Para quienes tienen pensión base entre $762.823 y $1.210.828, el monto de PGU es variable y decreciente. El beneficio se paga mensualmente el mismo día y por la misma vía que su pensión regular.",
+    "keywords": [
+      "PGU",
+      "pensión garantizada universal",
+      "adulto mayor",
+      "beneficio estatal",
+      "reforma pensiones",
+      "65 años"
+    ]
   },
   {
-    "id": "programa-vinculos",
+    "id": "pgu-requisitos",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Requisitos para Acceder a la Pensión Garantizada Universal",
+    "content": "Para acceder a la PGU debe cumplir los siguientes requisitos: Tener 65 años o más (puede postular desde los 64 años y 9 meses). No integrar un hogar del 10% más rico de la población mayor de 65 años según el Registro Social de Hogares. Tener residencia en Chile por al menos 20 años continuos o discontinuos desde que cumplió 20 años de edad, y haber residido en Chile al menos 4 de los últimos 5 años previos a la solicitud del beneficio. No tener derecho a pensión o tener una pensión base menor a $1.210.828 mensuales. No estar afiliado en DIPRECA o CAPREDENA. Desde la reforma 2025, también pueden acceder pensionados por leyes de reparación o gracia, y de Capredena y Dipreca. El trámite se realiza a través del IPS, AFP o en sucursales de ChileAtiende, presentando cédula de identidad vigente.",
+    "keywords": ["requisitos PGU", "postulación", "IPS", "ChileAtiende", "registro social hogares", "residencia chile"]
+  },
+  {
+    "id": "pension-vejez-afp",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Vejez del Sistema AFP",
+    "content": "La pensión de vejez es un beneficio mensual y permanente que se otorga a los afiliados del sistema de AFP que cumplen con la edad legal de jubilación: 65 años para hombres y 60 años para mujeres. Esta pensión se financia con los fondos acumulados en la cuenta individual de capitalización del afiliado durante su vida laboral, más la rentabilidad generada por las inversiones. Con la Reforma de Pensiones 2025, se estableció un aumento gradual de la cotización con cargo al empleador que alcanzará el 8,5% (incluyendo el 1,6% del Seguro de Invalidez y Sobrevivencia). De este porcentaje, 4,5% va a la cuenta individual AFP del trabajador, lo que permitirá mejorar los montos de pensión futura. Para solicitar la pensión de vejez, debe acudir a su AFP con cédula de identidad, certificado de matrimonio o unión civil si corresponde, y certificados de nacimiento de hijos si tiene beneficiarios.",
+    "keywords": [
+      "pensión vejez",
+      "AFP",
+      "jubilación",
+      "65 años",
+      "60 años",
+      "capitalización individual",
+      "reforma 2025"
+    ]
+  },
+  {
+    "id": "pension-sobrevivencia",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Sobrevivencia del Sistema AFP",
+    "content": "La pensión de sobrevivencia es el derecho a una pensión mensual para el grupo familiar de un afiliado o pensionado fallecido. Los beneficiarios con derecho son: El cónyuge sobreviviente que cumple requisitos específicos (haber estado casado al menos 6 meses antes del fallecimiento si el causante era trabajador activo, o 3 años si era pensionado; estos plazos no aplican si hay hijos comunes o embarazo). El cónyuge con hijos comunes recibe 50% de la pensión de referencia, y 60% si no hay hijos en común. El conviviente civil con Acuerdo de Unión Civil vigente al momento del fallecimiento recibe 60% sin hijos comunes. Los hijos solteros menores de 18 años, o hasta 24 años si son estudiantes regulares, o de cualquier edad si tienen discapacidad declarada por COMERE antes de cumplir 18 o 24 años. La madre o padre de hijos de filiación no matrimonial, solteros o viudos que vivían a expensas del afiliado. Los padres del afiliado si no existen otros beneficiarios y eran cargas reconocidas.",
+    "keywords": ["pensión sobrevivencia", "beneficiarios", "cónyuge", "hijos", "viudez", "fallecimiento", "AFP"]
+  },
+  {
+    "id": "pension-invalidez-afp",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Invalidez del Sistema AFP",
+    "content": "La pensión de invalidez AFP se otorga a afiliados que por enfermedad o accidente quedan con una pérdida de su capacidad de trabajo. Existen dos tipos: Invalidez Parcial cuando la pérdida de capacidad de trabajo es igual o superior al 50% e inferior a 2/3 (66,67%), con pensión equivalente al 35% del promedio de remuneraciones. Invalidez Total cuando la pérdida es igual o superior a 2/3 de la capacidad de trabajo, con pensión del 70% del promedio de remuneraciones. El grado de invalidez es determinado por la Comisión Médica Regional (COMERE) o la Comisión Médica Central (COMEC). Para solicitarla, el afiliado o su representante debe presentar en la AFP: solicitud de pensión de invalidez, certificados médicos que acrediten la condición de salud, exámenes, informes médicos del tratante, y toda documentación que permita evaluar la invalidez. La pensión es financiada por el Seguro de Invalidez y Sobrevivencia (SIS) y los fondos de la cuenta individual.",
+    "keywords": ["pensión invalidez", "COMERE", "COMEC", "incapacidad laboral", "discapacidad", "seguro invalidez"]
+  },
+  {
+    "id": "pension-basica-solidaria-invalidez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Pensión Básica Solidaria de Invalidez (PBSI)",
+    "content": "La Pensión Básica Solidaria de Invalidez es un beneficio económico mensual para personas en situación de discapacidad que no tienen derecho a pensión en ningún régimen previsional. Con la Reforma de Pensiones 2025, el monto de la PBSI aumentó siguiendo el mismo esquema de la PGU. Para acceder debe cumplir: Tener entre 18 y 64 años de edad. No tener derecho a una pensión en ningún régimen previsional como titular o beneficiario de pensión de sobrevivencia. Pertenecer al 80% más vulnerable de la población según el Registro Social de Hogares. Haber vivido en Chile al menos 5 años en los últimos 6 años previos a la solicitud. Ser calificado como inválido por la Comisión de Medicina Preventiva e Invalidez (COMPIN), con una discapacidad de 2/3 o más de pérdida de capacidad de trabajo. El beneficio se solicita en sucursales del IPS o ChileAtiende, presentando cédula de identidad, certificado de discapacidad emitido por COMPIN, y documentos que acrediten residencia.",
+    "keywords": ["PBSI", "pensión invalidez solidaria", "COMPIN", "discapacidad", "18 a 64 años", "vulnerable"]
+  },
+  {
+    "id": "aporte-previsional-solidario-vejez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Aporte Previsional Solidario de Vejez (APSV)",
+    "content": "El Aporte Previsional Solidario de Vejez fue un complemento mensual en dinero financiado por el Estado para aumentar las pensiones de personas que pertenecían a un régimen previsional chileno y tenían pensiones de bajo monto. A partir del 1 de febrero de 2022, el Sistema de Pensiones Solidarias compuesto por la Pensión Básica Solidaria y el Aporte Previsional Solidario fue reemplazado por la Pensión Garantizada Universal (PGU) según la Ley 21.419. Sin embargo, quienes ya recibían APSV antes de esa fecha y no cumplen requisitos para PGU, pueden mantener el beneficio. El APSV beneficiaba a personas de 65 años o más con pensión mayor que cero e inferior a la Pensión Máxima con Aporte Solidario (PMAS). Para información actualizada sobre su situación previsional, debe consultar en su AFP o en el IPS, ya que el sistema transitó hacia la PGU que ofrece montos superiores y requisitos más amplios.",
+    "keywords": ["APSV", "aporte solidario", "complemento pensión", "sistema antiguo", "reemplazado por PGU"]
+  },
+  {
+    "id": "aporte-previsional-solidario-invalidez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Aporte Previsional Solidario de Invalidez (APSI)",
+    "content": "El Aporte Previsional Solidario de Invalidez es un beneficio económico mensual para personas que reciben pensiones de invalidez de bajo monto. Es un aporte monetario destinado a complementar la pensión de invalidez hasta alcanzar una pensión final equivalente al monto de la Pensión Máxima con Aporte Solidario de Invalidez. Con la Reforma de Pensiones 2025, los montos del APSI aumentaron siguiendo los ajustes de la PGU. Para acceder debe: Tener una pensión de invalidez otorgada por un régimen previsional chileno. Que el monto de dicha pensión sea inferior a la Pensión Máxima con Aporte Solidario. Pertenecer al 80% más vulnerable según el Registro Social de Hogares. Ser menor de 65 años (al cumplir 65 años puede optar a PGU o APSV según corresponda). Haber residido en Chile al menos 5 de los últimos 6 años previos a la solicitud. El trámite se realiza en la AFP donde está pensionado o en sucursales del IPS.",
+    "keywords": ["APSI", "aporte invalidez", "complemento pensión invalidez", "menor 65 años", "vulnerable"]
+  },
+  {
+    "id": "pension-vejez-ips-antiguo-sistema",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Vejez del Antiguo Sistema de Reparto (IPS)",
+    "content": "La pensión de vejez del antiguo Sistema de Reparto es para personas que cotizaron en el ex Instituto de Normalización Previsional (INP), ahora Instituto de Previsión Social (IPS). Este sistema incluye múltiples ex cajas de previsión: ex Servicio de Seguro Social (SSS), Empleados Particulares (EMPART), Empleados Públicos y Periodistas (Canaempu), Marina Mercante Nacional (Capremer), Bancaria de Pensiones (CBP), Empleados del Banco del Estado (Caprebech), Empleados Municipales (Capremur, Capresomu, Capremusa, Camuval), Hípica Nacional (Caprehina), Ferrocarriles del Estado (Cajaferro), y Obras Sanitarias (Capremos). Los requisitos generales del ex SSS son: Tener 65 años de edad para hombres y mujeres. Registrar un mínimo de 800 semanas de imposiciones (equivalente a 15 años aproximadamente). Registrar al menos la mitad del tiempo de afiliación en imposiciones efectivas. El trámite se realiza en sucursales del IPS presentando cédula de identidad, certificados de cotizaciones, y documentación familiar si corresponde.",
+    "keywords": ["pensión IPS", "antiguo sistema", "ex cajas", "sistema reparto", "INP", "800 semanas"]
+  },
+  {
+    "id": "pension-invalidez-ips",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Invalidez del IPS (Ex Cajas de Previsión)",
+    "content": "La pensión de invalidez del IPS es para personas afiliadas a las ex cajas de previsión social que presentan discapacidad física o mental. Los requisitos son: Ser declarado con discapacidad parcial (50% a menos de 2/3) o absoluta (2/3 o más) por la Comisión de Medicina Preventiva e Invalidez (COMPIN). Ser menor de 65 años de edad (al cumplir 65 años se transforma en pensión de vejez). Registrar más de 400 semanas de imposiciones en el sistema. La solicitud incluye: Formulario de Solicitud Única de Beneficios Previsionales. Formulario Declaración de Invalidez completado por médico tratante. Certificados médicos, radiografías, exámenes y toda documentación que permita a COMPIN constatar y resolver sobre la invalidez. Cédula de identidad. Certificado de nacimiento. Documento de residencia. El estudio, evaluación y declaración de invalidez corresponde exclusivamente a COMPIN. El trámite se inicia en sucursales del IPS o ChileAtiende.",
+    "keywords": ["pensión invalidez IPS", "COMPIN", "400 semanas", "ex cajas", "discapacidad certificada"]
+  },
+  {
+    "id": "reforma-pensiones-2025",
+    "category": "informacion-general",
+    "subcategory": "legislacion",
+    "title": "Reforma de Pensiones 2025 - Principales Cambios",
+    "content": "La Reforma de Pensiones (Ley 21.735) fue aprobada por el Congreso el 29 de enero de 2025 y publicada en el Diario Oficial el 26 de marzo de 2025. Los principales cambios son: Aumento de cotización con cargo al empleador que alcanzará gradualmente el 8,5% (incluye 1,6% del SIS que ya pagaban). Se distribuye: 4,5% a cuenta individual AFP del trabajador, 2,5% al nuevo Seguro Social Permanente, y 1,5% a préstamo al Estado. El aumento comenzó en agosto 2025 con 1% adicional y continuará gradualmente. Aumento de la PGU de $224.004 a $250.000 para mayores de 82 años desde septiembre 2025, extendiéndose progresivamente a todos los beneficiarios hasta 2027. Creación del Seguro Social que financia el SIS, compensa a mujeres por mayor expectativa de vida, y entrega beneficios por años cotizados. Ampliación de beneficiarios PGU incluyendo pensionados de Capredena, Dipreca y leyes de reparación. Beneficio por años cotizados para quienes se pensionen hasta julio 2025 con requisitos específicos de cotización.",
+    "keywords": ["reforma 2025", "ley 21.735", "aumento cotización", "seguro social", "mejores pensiones"]
+  },
+  {
+    "id": "bono-por-hijo",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Bono por Hijo para Mujeres Pensionadas",
+    "content": "El Bono por Hijo es un beneficio que se otorga a las mujeres cuando se pensionan por vejez, tanto en AFP como en el antiguo sistema. Se entrega por cada hijo nacido vivo o adoptado, independiente de si el hijo está vivo al momento de pensionarse. El monto equivale al 10% de 18 ingresos mínimos mensuales vigentes al mes de nacimiento o adopción del hijo, y se deposita con la rentabilidad acumulada desde esa fecha. Para hijos nacidos antes del 1 de julio de 2009, el bono es de aproximadamente $165.000 por hijo. Para hijos nacidos después de esa fecha, el monto es mayor debido al aumento del ingreso mínimo. Con el reajuste del IPC y el aumento del sueldo mínimo en 2025, el monto depositado será superior al de años anteriores. El bono se deposita en la cuenta individual de capitalización de la mujer al momento de pensionarse y aumenta directamente su pensión. No requiere postulación especial, se otorga automáticamente al pensionarse si se cumplen los requisitos de edad (65 años) o si la mujer opta por pensión anticipada.",
+    "keywords": ["bono hijo", "mujeres", "maternidad", "pensión", "beneficio nacimiento", "aumento pensión"]
+  },
+  {
+    "id": "bono-invierno",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Bono de Invierno para Pensionados",
+    "content": "El Bono de Invierno es un beneficio económico no postulable que se entrega por una sola vez al año durante el mes de mayo. Para 2025, el monto es de $81.257. Los requisitos son: Tener 65 años o más al 1 de mayo de 2025. Ser beneficiario de Pensión Garantizada Universal (PGU), Pensión Básica Solidaria de Vejez o Invalidez, o Pensión de Sobrevivencia del IPS. También aplica para beneficiarios de pensiones del antiguo sistema de reparto que reciben pensiones de bajo monto. El bono se entrega automáticamente, no requiere postulación. Se deposita junto con el pago regular de la pensión durante mayo, en la misma modalidad de pago (efectivo o cuenta bancaria). El objetivo es ayudar a enfrentar los gastos adicionales de la temporada invernal, como calefacción, salud y vestuario. El monto se reajusta anualmente según IPC y se informa oficialmente cada año por el IPS.",
+    "keywords": ["bono invierno", "mayo", "pensionados", "65 años", "automático", "81257 pesos"]
+  },
+  {
+    "id": "aguinaldos-pensionados",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Aguinaldos de Fiestas Patrias y Navidad",
+    "content": "Los aguinaldos son bonos especiales que el Estado entrega a pensionados del IPS (antiguo sistema de reparto) en dos ocasiones durante el año: Aguinaldo de Fiestas Patrias en septiembre y Aguinaldo de Navidad en diciembre. Están dirigidos a pensionados del Instituto de Previsión Social que reciben pensiones de vejez, invalidez o sobrevivencia del antiguo sistema. El monto de cada aguinaldo varía anualmente según disponibilidad presupuestaria y se anuncia oficialmente por el Ministerio del Trabajo y Previsión Social. No requiere postulación, se entrega automáticamente a quienes cumplen los requisitos. Se deposita junto con el pago mensual de la pensión regular en las fechas establecidas. Los beneficiarios son los mismos que reciben el Bono de Invierno. Estos aguinaldos son adicionales a la pensión mensual y buscan apoyar a los pensionados en fechas de mayor gasto familiar. El pago se realiza en la misma modalidad que la pensión (efectivo presencial o depósito bancario).",
+    "keywords": ["aguinaldo", "fiestas patrias", "navidad", "pensionados IPS", "septiembre", "diciembre"]
+  },
+  {
+    "id": "tramite-pension-pasos",
+    "category": "informacion-general",
+    "subcategory": "tramites",
+    "title": "Cómo Tramitar su Pensión - Pasos y Documentos",
+    "content": "Para tramitar su pensión de vejez en el sistema AFP debe seguir estos pasos: Paso 1: Simule su pensión usando calculadoras disponibles en sitio web de su AFP o en www.spensiones.cl para conocer el monto estimado. Paso 2: Reúna los documentos necesarios: Cédula de identidad vigente, Certificado de matrimonio o unión civil actualizado si corresponde, Certificados de nacimiento de hijos si tiene beneficiarios, Formulario de solicitud de pensión (disponible en AFP). Paso 3: Solicite su pensión presencialmente en sucursal de su AFP o en línea si su AFP ofrece trámite digital. También puede hacerlo en sucursales de ChileAtiende. Paso 4: Elija la modalidad de pensión: Retiro Programado (fondos permanecen en AFP), Renta Vitalicia (compañía de seguros paga pensión de por vida), o Modalidad mixta. Paso 5: Una vez aprobada, recibirá su primer pago al mes siguiente. Paralelamente puede solicitar la PGU si cumple requisitos. El trámite puede realizarlo otra persona con poder notarial. Para pensiones IPS del antiguo sistema, el trámite es en sucursales IPS con documentación similar más certificados de cotizaciones.",
+    "keywords": ["tramitar pensión", "documentos", "AFP", "IPS", "solicitud", "paso a paso"]
+  },
+  {
+    "id": "cotizaciones-reforma-2025",
+    "category": "informacion-general",
+    "subcategory": "legislacion",
+    "title": "Nuevas Cotizaciones Previsionales - Reforma 2025",
+    "content": "Con la Reforma de Pensiones 2025, se estableció un aumento gradual de las cotizaciones previsionales con cargo al empleador. Anteriormente, los empleadores pagaban aproximadamente 1,6% por el Seguro de Invalidez y Sobrevivencia. Ahora pagarán un 8,5% total que se implementa progresivamente: Desde agosto 2025: 1% adicional (2,6% total con SIS). La distribución del 8,5% final será: 4,5% destinado a la cuenta individual de capitalización del trabajador en su AFP, lo que aumentará directamente el saldo y la futura pensión. 2,5% al Seguro Social Permanente que financia el Seguro de Invalidez y Sobrevivencia ampliado, compensa a mujeres por mayor expectativa de vida, y otorga beneficio por años cotizados. 1,5% como préstamo obligatorio al Estado devuelto con rentabilidad protegida. Los trabajadores no ven afectado su salario líquido ya que el aumento es con cargo al empleador. Esta medida busca mejorar sustancialmente las pensiones futuras mediante mayor ahorro obligatorio.",
+    "keywords": ["cotizaciones", "8.5%", "empleador", "cuenta individual", "seguro social", "ahorro previsional"]
+  },
+  {
+    "id": "donde-solicitar-beneficios",
+    "category": "informacion-general",
+    "subcategory": "tramites",
+    "title": "Dónde Solicitar Beneficios Previsionales",
+    "content": "Los beneficios previsionales se pueden solicitar en diferentes instituciones según el tipo: Para PGU (Pensión Garantizada Universal): En sucursales del IPS (Instituto de Previsión Social), en sucursales de ChileAtiende presencial, o en línea a través de www.ips.gob.cl usando ClaveÚnica. Para pensiones AFP (vejez, invalidez, sobrevivencia): En la sucursal de su AFP correspondiente, algunas AFP permiten trámite en línea en su sitio web. También en sucursales de ChileAtiende. Para pensiones del antiguo sistema (IPS/ex INP): En sucursales del IPS a lo largo del país, en sucursales de ChileAtiende. Para consultas sobre COMPIN (evaluación de invalidez): En oficinas de la Comisión de Medicina Preventiva e Invalidez de su región, previa solicitud en IPS o AFP. Para información general: Llame al 600 400 2000 (IPS) o consulte en www.chileatiende.gob.cl. Las Oficinas Municipales de Información (OMIL) también orientan sobre trámites previsionales. Es recomendable agendar hora previamente para atención presencial, lo que se puede hacer por teléfono o en línea.",
+    "keywords": ["dónde tramitar", "IPS", "ChileAtiende", "AFP", "oficinas", "contacto", "sucursales"]
+  },
+  {
+    "id": "programa-vinculos-actualizado",
     "category": "programas",
-    "title": "Programa Vínculos",
-    "content": "El Programa Vínculos es una iniciativa gubernamental que brinda apoyo psicosocial y acompañamiento a adultos mayores en situación de vulnerabilidad. Ofrece visitas domiciliarias, talleres grupales, y conecta a los beneficiarios con la red de servicios y beneficios sociales disponibles. Para participar, los adultos mayores deben tener 65 años o más, vivir solos o con otra persona mayor, y pertenecer al 40% más vulnerable según el Registro Social de Hogares. El programa dura 24 meses y es completamente gratuito.",
-    "keywords": ["programa", "apoyo", "acompañamiento", "adulto mayor", "vulnerabilidad", "gratuito", "talleres"]
+    "subcategory": "apoyo-social",
+    "title": "Programa Vínculos - Apoyo Integral para Adultos Mayores",
+    "content": "El Programa Vínculos es una iniciativa del Ministerio de Desarrollo Social y Familia, ejecutada a través de municipios, que brinda apoyo psicosocial y acompañamiento integral a adultos mayores en situación de vulnerabilidad. Ofrece: Visitas domiciliarias regulares realizadas por profesionales y técnicos del área social. Talleres grupales sobre autocuidado, prevención de salud, estimulación cognitiva, y actividades recreativas. Conexión con la red de servicios y beneficios sociales disponibles (salud, vivienda, subsidios). Apoyo en tramitación de beneficios como PGU, subsidios, y otros. Requisitos: Tener 65 años o más. Vivir solo o con otra persona mayor. Pertenecer al 40% más vulnerable según Registro Social de Hogares. Estar dispuesto a participar activamente. El programa dura 24 meses con acompañamiento continuo y es completamente gratuito. Se postula a través de municipalidad o directamente contactando al equipo Vínculos de su comuna. No requiere puntaje específico RSH, solo pertenecer al tramo vulnerable.",
+    "keywords": [
+      "vínculos",
+      "acompañamiento",
+      "visitas domiciliarias",
+      "talleres",
+      "vulnerabilidad",
+      "40% vulnerable",
+      "24 meses",
+      "gratuito"
+    ]
   },
   {
-    "id": "diabetes-definicion",
-    "category": "salud",
-    "subcategory": "diabetes",
-    "title": "¿Qué es la Diabetes? Tipos y Síntomas",
-    "content": "La diabetes es una enfermedad crónica que afecta cómo el cuerpo procesa la glucosa (azúcar en la sangre). Existen dos tipos principales: Diabetes Tipo 1, donde el páncreas no produce insulina, y Diabetes Tipo 2, donde el cuerpo no usa la insulina correctamente. Los síntomas incluyen sed excesiva, micción frecuente, fatiga, visión borrosa y heridas que cicatrizan lentamente. En adultos mayores, los síntomas pueden ser menos evidentes. La diabetes tipo 2 es más común en personas mayores de 65 años. El diagnóstico se realiza mediante análisis de sangre que miden los niveles de glucosa en ayunas o la prueba de tolerancia a la glucosa.",
-    "keywords": ["diabetes", "glucosa", "insulina", "tipo 1", "tipo 2", "síntomas", "enfermedad crónica", "páncreas"]
+    "id": "fondo-nacional-adulto-mayor",
+    "category": "programas",
+    "subcategory": "apoyo-social",
+    "title": "Fondo Nacional del Adulto Mayor",
+    "content": "El Fondo Nacional del Adulto Mayor Hernán Zapata Farías es un programa establecido por la Ley 19.828, administrado por SENAMA (Servicio Nacional del Adulto Mayor), que financia proyectos de organizaciones que trabajan con personas mayores. Tiene dos componentes: Proyectos Autogestionados para organizaciones conformadas y dirigidas por personas mayores, que buscan fomentar autonomía, participación, emprendimiento y espacios de encuentro. Proyectos Organizacionales para instituciones sin fines de lucro que desarrollan iniciativas de apoyo a personas mayores en áreas de participación social, integración comunitaria, envejecimiento activo y protección de derechos. Pueden postular: Organizaciones de personas mayores legalmente constituidas, instituciones públicas y privadas sin fines de lucro, municipios, centros de adulto mayor, clubes y agrupaciones. El fondo es concursable con convocatorias anuales publicadas en www.fondos.gob.cl y www.senama.gob.cl. Financia actividades culturales, deportivas, educativas, de salud preventiva, y emprendimientos sociales. Es gratuito y los recursos se entregan por proyecto aprobado.",
+    "keywords": ["fondo SENAMA", "proyectos", "organizaciones mayores", "concursable", "participación", "autogestión"]
+  },
+  {
+    "id": "eleam-subsidio",
+    "category": "programas",
+    "subcategory": "cuidado-residencial",
+    "title": "Subsidio para Establecimientos de Larga Estadía (ELEAM)",
+    "content": "El Fondo Subsidio ELEAM es un programa de SENAMA que busca mejorar las condiciones de vida de adultos mayores dependientes y vulnerables que residen en Establecimientos de Larga Estadía. Beneficia a instituciones que administran ELEAM sin fines de lucro, quienes postulan a concursos para financiar proyectos que aborden: Satisfacción de necesidades básicas de los residentes (alimentación, vestuario, higiene). Atención médica y especializada (enfermería, kinesiología, terapia ocupacional). Estrategias de integración a la comunidad y envejecimiento activo. Protección de derechos de las personas mayores. Mejoramiento de infraestructura y equipamiento. Los residentes beneficiarios deben estar en situación de dependencia leve, moderada o severa certificada, y en vulnerabilidad social según Registro Social de Hogares. Las instituciones postulan a través de www.fondos.gob.cl cuando hay llamados a concurso. El subsidio cubre gastos operacionales y mejoras para el bienestar de residentes. SENAMA fiscaliza el uso adecuado de recursos y cumplimiento de estándares de calidad.",
+    "keywords": [
+      "ELEAM",
+      "residencia",
+      "larga estadía",
+      "dependencia",
+      "subsidio SENAMA",
+      "adultos mayores institucionales"
+    ]
   },
   {
     "id": "diabetes-alimentacion",
@@ -47,44 +216,194 @@
     ]
   },
   {
-    "id": "diabetes-monitoreo",
-    "category": "salud",
-    "subcategory": "diabetes",
-    "title": "Monitoreo de Glucosa y Valores Normales",
-    "content": "El monitoreo regular de la glucosa es esencial para controlar la diabetes. Los valores normales de glucosa en ayunas son entre 70-100 mg/dL. Después de comer, los valores deben estar entre 140-180 mg/dL. Para personas con diabetes, el objetivo es mantener la glucosa en ayunas entre 100-130 mg/dL y después de comer entre 140-180 mg/dL. Se recomienda medir la glucosa con un glucómetro en casa, especialmente antes de las comidas y antes de acostarse. Los adultos mayores deben aprender a usar correctamente el glucómetro y llevar un registro de las mediciones. Si los valores son muy altos (más de 250 mg/dL) o muy bajos (menos de 70 mg/dL), se debe contactar al médico inmediatamente. La prueba de HbA1c cada 3 meses indica el control promedio de glucosa en ese período.",
-    "keywords": ["diabetes", "glucosa", "monitoreo", "glucómetro", "valores normales", "HbA1c", "medición", "control"]
-  },
-  {
-    "id": "diabetes-ejercicio",
-    "category": "salud",
-    "subcategory": "diabetes",
-    "title": "Ejercicio y Actividad Física para Diabéticos",
-    "content": "La actividad física regular ayuda a controlar los niveles de glucosa y mejora la salud general. Se recomienda realizar al menos 150 minutos de actividad moderada por semana, como caminar, nadar o ciclismo. Para adultos mayores con diabetes, es importante comenzar lentamente y aumentar gradualmente la intensidad. Ejercicios de fuerza 2-3 veces por semana ayudan a mantener la masa muscular. Antes de iniciar un programa de ejercicio, consultar con el médico. Es importante comer un refrigerio antes del ejercicio si es prolongado para evitar hipoglucemia. Después del ejercicio, medir la glucosa para ver cómo responde el cuerpo. Actividades simples como caminar después de las comidas ayuda a reducir picos de glucosa. El ejercicio también mejora la circulación y reduce el riesgo de complicaciones cardiovasculares.",
-    "keywords": ["diabetes", "ejercicio", "actividad física", "glucosa", "caminar", "deporte", "salud", "movimiento"]
-  },
-  {
-    "id": "diabetes-complicaciones",
-    "category": "salud",
-    "subcategory": "diabetes",
-    "title": "Complicaciones de la Diabetes: Qué Vigilar",
-    "content": "La diabetes no controlada puede causar complicaciones graves. Las complicaciones a largo plazo incluyen: Neuropatía diabética (daño a los nervios que causa entumecimiento y dolor en pies y manos), Retinopatía diabética (daño a los ojos que puede causar ceguera), Nefropatía diabética (daño a los riñones), Enfermedad cardiovascular (infarto, accidente cerebrovascular), Pie diabético (úlceras y posible amputación). Los adultos mayores tienen mayor riesgo de complicaciones. Es importante vigilar los pies diariamente buscando heridas, cambios de color o temperatura. Revisar la vista regularmente. Mantener la presión arterial controlada. Realizar análisis de orina y sangre periódicamente. Cualquier síntoma nuevo debe ser reportado al médico inmediatamente. El control adecuado de la glucosa, presión arterial y colesterol reduce significativamente el riesgo de complicaciones.",
+    "id": "pension-garantizada-universal",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Pensión Garantizada Universal (PGU)",
+    "content": "La Pensión Garantizada Universal es un beneficio económico mensual del Estado que reemplazó desde febrero 2022 a la Pensión Básica Solidaria y el Aporte Previsional Solidario. Con la Reforma de Pensiones aprobada en enero 2025 y publicada en marzo 2025 (Ley 21.735), el monto aumentó gradualmente. Desde septiembre 2025, los adultos mayores de 82 años o más reciben $250.000 mensuales, mientras que los beneficiarios entre 65 y 81 años reciben $224.004. El aumento se aplicará por etapas: mayores de 82 años desde septiembre 2025, mayores de 75 años desde septiembre 2026, y todos los beneficiarios de 65 años o más desde septiembre 2027. Para quienes tienen pensión base entre $762.823 y $1.210.828, el monto de PGU es variable y decreciente. El beneficio se paga mensualmente el mismo día y por la misma vía que su pensión regular.",
     "keywords": [
-      "diabetes",
-      "complicaciones",
-      "neuropatía",
-      "retinopatía",
-      "riñones",
-      "corazón",
-      "pie diabético",
-      "riesgo"
+      "PGU",
+      "pensión garantizada universal",
+      "adulto mayor",
+      "beneficio estatal",
+      "reforma pensiones",
+      "65 años"
     ]
   },
   {
-    "id": "diabetes-recursos",
-    "category": "salud",
-    "subcategory": "diabetes",
-    "title": "Recursos y Apoyo para Personas con Diabetes",
-    "content": "Existen múltiples recursos disponibles para personas con diabetes. En Chile, el Sistema de Salud Pública (FONASA) cubre medicamentos y atención médica para diabéticos. Los Centros de Salud Familiar (CESFAM) ofrecen programas de educación sobre diabetes. Organizaciones como la Federación Latinoamericana de Diabetes proporcionan información y apoyo. Se recomienda participar en grupos de apoyo con otras personas diabéticas para compartir experiencias. Los adultos mayores pueden acceder a programas especiales de atención integral. Es importante tener un equipo de salud que incluya médico, nutricionista y enfermera especializada en diabetes. Líneas telefónicas de atención al paciente están disponibles para resolver dudas. Aplicaciones móviles pueden ayudar a registrar glucosa, medicamentos y comidas. La educación continua sobre diabetes es fundamental para el manejo efectivo de la enfermedad.",
-    "keywords": ["diabetes", "recursos", "apoyo", "FONASA", "CESFAM", "grupos", "educación", "ayuda"]
+    "id": "pgu-requisitos",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Requisitos para Acceder a la Pensión Garantizada Universal",
+    "content": "Para acceder a la PGU debe cumplir los siguientes requisitos: Tener 65 años o más (puede postular desde los 64 años y 9 meses). No integrar un hogar del 10% más rico de la población mayor de 65 años según el Registro Social de Hogares. Tener residencia en Chile por al menos 20 años continuos o discontinuos desde que cumplió 20 años de edad, y haber residido en Chile al menos 4 de los últimos 5 años previos a la solicitud del beneficio. No tener derecho a pensión o tener una pensión base menor a $1.210.828 mensuales. No estar afiliado en DIPRECA o CAPREDENA. Desde la reforma 2025, también pueden acceder pensionados por leyes de reparación o gracia, y de Capredena y Dipreca. El trámite se realiza a través del IPS, AFP o en sucursales de ChileAtiende, presentando cédula de identidad vigente.",
+    "keywords": ["requisitos PGU", "postulación", "IPS", "ChileAtiende", "registro social hogares", "residencia chile"]
+  },
+  {
+    "id": "pension-vejez-afp",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Vejez del Sistema AFP",
+    "content": "La pensión de vejez es un beneficio mensual y permanente que se otorga a los afiliados del sistema de AFP que cumplen con la edad legal de jubilación: 65 años para hombres y 60 años para mujeres. Esta pensión se financia con los fondos acumulados en la cuenta individual de capitalización del afiliado durante su vida laboral, más la rentabilidad generada por las inversiones. Con la Reforma de Pensiones 2025, se estableció un aumento gradual de la cotización con cargo al empleador que alcanzará el 8,5% (incluyendo el 1,6% del Seguro de Invalidez y Sobrevivencia). De este porcentaje, 4,5% va a la cuenta individual AFP del trabajador, lo que permitirá mejorar los montos de pensión futura. Para solicitar la pensión de vejez, debe acudir a su AFP con cédula de identidad, certificado de matrimonio o unión civil si corresponde, y certificados de nacimiento de hijos si tiene beneficiarios.",
+    "keywords": [
+      "pensión vejez",
+      "AFP",
+      "jubilación",
+      "65 años",
+      "60 años",
+      "capitalización individual",
+      "reforma 2025"
+    ]
+  },
+  {
+    "id": "pension-sobrevivencia",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Sobrevivencia del Sistema AFP",
+    "content": "La pensión de sobrevivencia es el derecho a una pensión mensual para el grupo familiar de un afiliado o pensionado fallecido. Los beneficiarios con derecho son: El cónyuge sobreviviente que cumple requisitos específicos (haber estado casado al menos 6 meses antes del fallecimiento si el causante era trabajador activo, o 3 años si era pensionado; estos plazos no aplican si hay hijos comunes o embarazo). El cónyuge con hijos comunes recibe 50% de la pensión de referencia, y 60% si no hay hijos en común. El conviviente civil con Acuerdo de Unión Civil vigente al momento del fallecimiento recibe 60% sin hijos comunes. Los hijos solteros menores de 18 años, o hasta 24 años si son estudiantes regulares, o de cualquier edad si tienen discapacidad declarada por COMERE antes de cumplir 18 o 24 años. La madre o padre de hijos de filiación no matrimonial, solteros o viudos que vivían a expensas del afiliado. Los padres del afiliado si no existen otros beneficiarios y eran cargas reconocidas.",
+    "keywords": ["pensión sobrevivencia", "beneficiarios", "cónyuge", "hijos", "viudez", "fallecimiento", "AFP"]
+  },
+  {
+    "id": "pension-invalidez-afp",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Invalidez del Sistema AFP",
+    "content": "La pensión de invalidez AFP se otorga a afiliados que por enfermedad o accidente quedan con una pérdida de su capacidad de trabajo. Existen dos tipos: Invalidez Parcial cuando la pérdida de capacidad de trabajo es igual o superior al 50% e inferior a 2/3 (66,67%), con pensión equivalente al 35% del promedio de remuneraciones. Invalidez Total cuando la pérdida es igual o superior a 2/3 de la capacidad de trabajo, con pensión del 70% del promedio de remuneraciones. El grado de invalidez es determinado por la Comisión Médica Regional (COMERE) o la Comisión Médica Central (COMEC). Para solicitarla, el afiliado o su representante debe presentar en la AFP: solicitud de pensión de invalidez, certificados médicos que acrediten la condición de salud, exámenes, informes médicos del tratante, y toda documentación que permita evaluar la invalidez. La pensión es financiada por el Seguro de Invalidez y Sobrevivencia (SIS) y los fondos de la cuenta individual.",
+    "keywords": ["pensión invalidez", "COMERE", "COMEC", "incapacidad laboral", "discapacidad", "seguro invalidez"]
+  },
+  {
+    "id": "pension-basica-solidaria-invalidez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Pensión Básica Solidaria de Invalidez (PBSI)",
+    "content": "La Pensión Básica Solidaria de Invalidez es un beneficio económico mensual para personas en situación de discapacidad que no tienen derecho a pensión en ningún régimen previsional. Con la Reforma de Pensiones 2025, el monto de la PBSI aumentó siguiendo el mismo esquema de la PGU. Para acceder debe cumplir: Tener entre 18 y 64 años de edad. No tener derecho a una pensión en ningún régimen previsional como titular o beneficiario de pensión de sobrevivencia. Pertenecer al 80% más vulnerable de la población según el Registro Social de Hogares. Haber vivido en Chile al menos 5 años en los últimos 6 años previos a la solicitud. Ser calificado como inválido por la Comisión de Medicina Preventiva e Invalidez (COMPIN), con una discapacidad de 2/3 o más de pérdida de capacidad de trabajo. El beneficio se solicita en sucursales del IPS o ChileAtiende, presentando cédula de identidad, certificado de discapacidad emitido por COMPIN, y documentos que acrediten residencia.",
+    "keywords": ["PBSI", "pensión invalidez solidaria", "COMPIN", "discapacidad", "18 a 64 años", "vulnerable"]
+  },
+  {
+    "id": "aporte-previsional-solidario-vejez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Aporte Previsional Solidario de Vejez (APSV)",
+    "content": "El Aporte Previsional Solidario de Vejez fue un complemento mensual en dinero financiado por el Estado para aumentar las pensiones de personas que pertenecían a un régimen previsional chileno y tenían pensiones de bajo monto. A partir del 1 de febrero de 2022, el Sistema de Pensiones Solidarias compuesto por la Pensión Básica Solidaria y el Aporte Previsional Solidario fue reemplazado por la Pensión Garantizada Universal (PGU) según la Ley 21.419. Sin embargo, quienes ya recibían APSV antes de esa fecha y no cumplen requisitos para PGU, pueden mantener el beneficio. El APSV beneficiaba a personas de 65 años o más con pensión mayor que cero e inferior a la Pensión Máxima con Aporte Solidario (PMAS). Para información actualizada sobre su situación previsional, debe consultar en su AFP o en el IPS, ya que el sistema transitó hacia la PGU que ofrece montos superiores y requisitos más amplios.",
+    "keywords": ["APSV", "aporte solidario", "complemento pensión", "sistema antiguo", "reemplazado por PGU"]
+  },
+  {
+    "id": "aporte-previsional-solidario-invalidez",
+    "category": "beneficios",
+    "subcategory": "pensiones-solidarias",
+    "title": "Aporte Previsional Solidario de Invalidez (APSI)",
+    "content": "El Aporte Previsional Solidario de Invalidez es un beneficio económico mensual para personas que reciben pensiones de invalidez de bajo monto. Es un aporte monetario destinado a complementar la pensión de invalidez hasta alcanzar una pensión final equivalente al monto de la Pensión Máxima con Aporte Solidario de Invalidez. Con la Reforma de Pensiones 2025, los montos del APSI aumentaron siguiendo los ajustes de la PGU. Para acceder debe: Tener una pensión de invalidez otorgada por un régimen previsional chileno. Que el monto de dicha pensión sea inferior a la Pensión Máxima con Aporte Solidario. Pertenecer al 80% más vulnerable según el Registro Social de Hogares. Ser menor de 65 años (al cumplir 65 años puede optar a PGU o APSV según corresponda). Haber residido en Chile al menos 5 de los últimos 6 años previos a la solicitud. El trámite se realiza en la AFP donde está pensionado o en sucursales del IPS.",
+    "keywords": ["APSI", "aporte invalidez", "complemento pensión invalidez", "menor 65 años", "vulnerable"]
+  },
+  {
+    "id": "pension-vejez-ips-antiguo-sistema",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Vejez del Antiguo Sistema de Reparto (IPS)",
+    "content": "La pensión de vejez del antiguo Sistema de Reparto es para personas que cotizaron en el ex Instituto de Normalización Previsional (INP), ahora Instituto de Previsión Social (IPS). Este sistema incluye múltiples ex cajas de previsión: ex Servicio de Seguro Social (SSS), Empleados Particulares (EMPART), Empleados Públicos y Periodistas (Canaempu), Marina Mercante Nacional (Capremer), Bancaria de Pensiones (CBP), Empleados del Banco del Estado (Caprebech), Empleados Municipales (Capremur, Capresomu, Capremusa, Camuval), Hípica Nacional (Caprehina), Ferrocarriles del Estado (Cajaferro), y Obras Sanitarias (Capremos). Los requisitos generales del ex SSS son: Tener 65 años de edad para hombres y mujeres. Registrar un mínimo de 800 semanas de imposiciones (equivalente a 15 años aproximadamente). Registrar al menos la mitad del tiempo de afiliación en imposiciones efectivas. El trámite se realiza en sucursales del IPS presentando cédula de identidad, certificados de cotizaciones, y documentación familiar si corresponde.",
+    "keywords": ["pensión IPS", "antiguo sistema", "ex cajas", "sistema reparto", "INP", "800 semanas"]
+  },
+  {
+    "id": "pension-invalidez-ips",
+    "category": "beneficios",
+    "subcategory": "pensiones-contributivas",
+    "title": "Pensión de Invalidez del IPS (Ex Cajas de Previsión)",
+    "content": "La pensión de invalidez del IPS es para personas afiliadas a las ex cajas de previsión social que presentan discapacidad física o mental. Los requisitos son: Ser declarado con discapacidad parcial (50% a menos de 2/3) o absoluta (2/3 o más) por la Comisión de Medicina Preventiva e Invalidez (COMPIN). Ser menor de 65 años de edad (al cumplir 65 años se transforma en pensión de vejez). Registrar más de 400 semanas de imposiciones en el sistema. La solicitud incluye: Formulario de Solicitud Única de Beneficios Previsionales. Formulario Declaración de Invalidez completado por médico tratante. Certificados médicos, radiografías, exámenes y toda documentación que permita a COMPIN constatar y resolver sobre la invalidez. Cédula de identidad. Certificado de nacimiento. Documento de residencia. El estudio, evaluación y declaración de invalidez corresponde exclusivamente a COMPIN. El trámite se inicia en sucursales del IPS o ChileAtiende.",
+    "keywords": ["pensión invalidez IPS", "COMPIN", "400 semanas", "ex cajas", "discapacidad certificada"]
+  },
+  {
+    "id": "reforma-pensiones-2025",
+    "category": "informacion-general",
+    "subcategory": "legislacion",
+    "title": "Reforma de Pensiones 2025 - Principales Cambios",
+    "content": "La Reforma de Pensiones (Ley 21.735) fue aprobada por el Congreso el 29 de enero de 2025 y publicada en el Diario Oficial el 26 de marzo de 2025. Los principales cambios son: Aumento de cotización con cargo al empleador que alcanzará gradualmente el 8,5% (incluye 1,6% del SIS que ya pagaban). Se distribuye: 4,5% a cuenta individual AFP del trabajador, 2,5% al nuevo Seguro Social Permanente, y 1,5% a préstamo al Estado. El aumento comenzó en agosto 2025 con 1% adicional y continuará gradualmente. Aumento de la PGU de $224.004 a $250.000 para mayores de 82 años desde septiembre 2025, extendiéndose progresivamente a todos los beneficiarios hasta 2027. Creación del Seguro Social que financia el SIS, compensa a mujeres por mayor expectativa de vida, y entrega beneficios por años cotizados. Ampliación de beneficiarios PGU incluyendo pensionados de Capredena, Dipreca y leyes de reparación. Beneficio por años cotizados para quienes se pensionen hasta julio 2025 con requisitos específicos de cotización.",
+    "keywords": ["reforma 2025", "ley 21.735", "aumento cotización", "seguro social", "mejores pensiones"]
+  },
+  {
+    "id": "bono-por-hijo",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Bono por Hijo para Mujeres Pensionadas",
+    "content": "El Bono por Hijo es un beneficio que se otorga a las mujeres cuando se pensionan por vejez, tanto en AFP como en el antiguo sistema. Se entrega por cada hijo nacido vivo o adoptado, independiente de si el hijo está vivo al momento de pensionarse. El monto equivale al 10% de 18 ingresos mínimos mensuales vigentes al mes de nacimiento o adopción del hijo, y se deposita con la rentabilidad acumulada desde esa fecha. Para hijos nacidos antes del 1 de julio de 2009, el bono es de aproximadamente $165.000 por hijo. Para hijos nacidos después de esa fecha, el monto es mayor debido al aumento del ingreso mínimo. Con el reajuste del IPC y el aumento del sueldo mínimo en 2025, el monto depositado será superior al de años anteriores. El bono se deposita en la cuenta individual de capitalización de la mujer al momento de pensionarse y aumenta directamente su pensión. No requiere postulación especial, se otorga automáticamente al pensionarse si se cumplen los requisitos de edad (65 años) o si la mujer opta por pensión anticipada.",
+    "keywords": ["bono hijo", "mujeres", "maternidad", "pensión", "beneficio nacimiento", "aumento pensión"]
+  },
+  {
+    "id": "bono-invierno",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Bono de Invierno para Pensionados",
+    "content": "El Bono de Invierno es un beneficio económico no postulable que se entrega por una sola vez al año durante el mes de mayo. Para 2025, el monto es de $81.257. Los requisitos son: Tener 65 años o más al 1 de mayo de 2025. Ser beneficiario de Pensión Garantizada Universal (PGU), Pensión Básica Solidaria de Vejez o Invalidez, o Pensión de Sobrevivencia del IPS. También aplica para beneficiarios de pensiones del antiguo sistema de reparto que reciben pensiones de bajo monto. El bono se entrega automáticamente, no requiere postulación. Se deposita junto con el pago regular de la pensión durante mayo, en la misma modalidad de pago (efectivo o cuenta bancaria). El objetivo es ayudar a enfrentar los gastos adicionales de la temporada invernal, como calefacción, salud y vestuario. El monto se reajusta anualmente según IPC y se informa oficialmente cada año por el IPS.",
+    "keywords": ["bono invierno", "mayo", "pensionados", "65 años", "automático", "81257 pesos"]
+  },
+  {
+    "id": "aguinaldos-pensionados",
+    "category": "beneficios",
+    "subcategory": "bonos-especiales",
+    "title": "Aguinaldos de Fiestas Patrias y Navidad",
+    "content": "Los aguinaldos son bonos especiales que el Estado entrega a pensionados del IPS (antiguo sistema de reparto) en dos ocasiones durante el año: Aguinaldo de Fiestas Patrias en septiembre y Aguinaldo de Navidad en diciembre. Están dirigidos a pensionados del Instituto de Previsión Social que reciben pensiones de vejez, invalidez o sobrevivencia del antiguo sistema. El monto de cada aguinaldo varía anualmente según disponibilidad presupuestaria y se anuncia oficialmente por el Ministerio del Trabajo y Previsión Social. No requiere postulación, se entrega automáticamente a quienes cumplen los requisitos. Se deposita junto con el pago mensual de la pensión regular en las fechas establecidas. Los beneficiarios son los mismos que reciben el Bono de Invierno. Estos aguinaldos son adicionales a la pensión mensual y buscan apoyar a los pensionados en fechas de mayor gasto familiar. El pago se realiza en la misma modalidad que la pensión (efectivo presencial o depósito bancario).",
+    "keywords": ["aguinaldo", "fiestas patrias", "navidad", "pensionados IPS", "septiembre", "diciembre"]
+  },
+  {
+    "id": "tramite-pension-pasos",
+    "category": "informacion-general",
+    "subcategory": "tramites",
+    "title": "Cómo Tramitar su Pensión - Pasos y Documentos",
+    "content": "Para tramitar su pensión de vejez en el sistema AFP debe seguir estos pasos: Paso 1: Simule su pensión usando calculadoras disponibles en sitio web de su AFP o en www.spensiones.cl para conocer el monto estimado. Paso 2: Reúna los documentos necesarios: Cédula de identidad vigente, Certificado de matrimonio o unión civil actualizado si corresponde, Certificados de nacimiento de hijos si tiene beneficiarios, Formulario de solicitud de pensión (disponible en AFP). Paso 3: Solicite su pensión presencialmente en sucursal de su AFP o en línea si su AFP ofrece trámite digital. También puede hacerlo en sucursales de ChileAtiende. Paso 4: Elija la modalidad de pensión: Retiro Programado (fondos permanecen en AFP), Renta Vitalicia (compañía de seguros paga pensión de por vida), o Modalidad mixta. Paso 5: Una vez aprobada, recibirá su primer pago al mes siguiente. Paralelamente puede solicitar la PGU si cumple requisitos. El trámite puede realizarlo otra persona con poder notarial. Para pensiones IPS del antiguo sistema, el trámite es en sucursales IPS con documentación similar más certificados de cotizaciones.",
+    "keywords": ["tramitar pensión", "documentos", "AFP", "IPS", "solicitud", "paso a paso"]
+  },
+  {
+    "id": "cotizaciones-reforma-2025",
+    "category": "informacion-general",
+    "subcategory": "legislacion",
+    "title": "Nuevas Cotizaciones Previsionales - Reforma 2025",
+    "content": "Con la Reforma de Pensiones 2025, se estableció un aumento gradual de las cotizaciones previsionales con cargo al empleador. Anteriormente, los empleadores pagaban aproximadamente 1,6% por el Seguro de Invalidez y Sobrevivencia. Ahora pagarán un 8,5% total que se implementa progresivamente: Desde agosto 2025: 1% adicional (2,6% total con SIS). La distribución del 8,5% final será: 4,5% destinado a la cuenta individual de capitalización del trabajador en su AFP, lo que aumentará directamente el saldo y la futura pensión. 2,5% al Seguro Social Permanente que financia el Seguro de Invalidez y Sobrevivencia ampliado, compensa a mujeres por mayor expectativa de vida, y otorga beneficio por años cotizados. 1,5% como préstamo obligatorio al Estado devuelto con rentabilidad protegida. Los trabajadores no ven afectado su salario líquido ya que el aumento es con cargo al empleador. Esta medida busca mejorar sustancialmente las pensiones futuras mediante mayor ahorro obligatorio.",
+    "keywords": ["cotizaciones", "8.5%", "empleador", "cuenta individual", "seguro social", "ahorro previsional"]
+  },
+  {
+    "id": "donde-solicitar-beneficios",
+    "category": "informacion-general",
+    "subcategory": "tramites",
+    "title": "Dónde Solicitar Beneficios Previsionales",
+    "content": "Los beneficios previsionales se pueden solicitar en diferentes instituciones según el tipo: Para PGU (Pensión Garantizada Universal): En sucursales del IPS (Instituto de Previsión Social), en sucursales de ChileAtiende presencial, o en línea a través de www.ips.gob.cl usando ClaveÚnica. Para pensiones AFP (vejez, invalidez, sobrevivencia): En la sucursal de su AFP correspondiente, algunas AFP permiten trámite en línea en su sitio web. También en sucursales de ChileAtiende. Para pensiones del antiguo sistema (IPS/ex INP): En sucursales del IPS a lo largo del país, en sucursales de ChileAtiende. Para consultas sobre COMPIN (evaluación de invalidez): En oficinas de la Comisión de Medicina Preventiva e Invalidez de su región, previa solicitud en IPS o AFP. Para información general: Llame al 600 400 2000 (IPS) o consulte en www.chileatiende.gob.cl. Las Oficinas Municipales de Información (OMIL) también orientan sobre trámites previsionales. Es recomendable agendar hora previamente para atención presencial, lo que se puede hacer por teléfono o en línea.",
+    "keywords": ["dónde tramitar", "IPS", "ChileAtiende", "AFP", "oficinas", "contacto", "sucursales"]
+  },
+  {
+    "id": "programa-vinculos-actualizado",
+    "category": "programas",
+    "subcategory": "apoyo-social",
+    "title": "Programa Vínculos - Apoyo Integral para Adultos Mayores",
+    "content": "El Programa Vínculos es una iniciativa del Ministerio de Desarrollo Social y Familia, ejecutada a través de municipios, que brinda apoyo psicosocial y acompañamiento integral a adultos mayores en situación de vulnerabilidad. Ofrece: Visitas domiciliarias regulares realizadas por profesionales y técnicos del área social. Talleres grupales sobre autocuidado, prevención de salud, estimulación cognitiva, y actividades recreativas. Conexión con la red de servicios y beneficios sociales disponibles (salud, vivienda, subsidios). Apoyo en tramitación de beneficios como PGU, subsidios, y otros. Requisitos: Tener 65 años o más. Vivir solo o con otra persona mayor. Pertenecer al 40% más vulnerable según Registro Social de Hogares. Estar dispuesto a participar activamente. El programa dura 24 meses con acompañamiento continuo y es completamente gratuito. Se postula a través de municipalidad o directamente contactando al equipo Vínculos de su comuna. No requiere puntaje específico RSH, solo pertenecer al tramo vulnerable.",
+    "keywords": [
+      "vínculos",
+      "acompañamiento",
+      "visitas domiciliarias",
+      "talleres",
+      "vulnerabilidad",
+      "40% vulnerable",
+      "24 meses",
+      "gratuito"
+    ]
+  },
+  {
+    "id": "fondo-nacional-adulto-mayor",
+    "category": "programas",
+    "subcategory": "apoyo-social",
+    "title": "Fondo Nacional del Adulto Mayor",
+    "content": "El Fondo Nacional del Adulto Mayor Hernán Zapata Farías es un programa establecido por la Ley 19.828, administrado por SENAMA (Servicio Nacional del Adulto Mayor), que financia proyectos de organizaciones que trabajan con personas mayores. Tiene dos componentes: Proyectos Autogestionados para organizaciones conformadas y dirigidas por personas mayores, que buscan fomentar autonomía, participación, emprendimiento y espacios de encuentro. Proyectos Organizacionales para instituciones sin fines de lucro que desarrollan iniciativas de apoyo a personas mayores en áreas de participación social, integración comunitaria, envejecimiento activo y protección de derechos. Pueden postular: Organizaciones de personas mayores legalmente constituidas, instituciones públicas y privadas sin fines de lucro, municipios, centros de adulto mayor, clubes y agrupaciones. El fondo es concursable con convocatorias anuales publicadas en www.fondos.gob.cl y www.senama.gob.cl. Financia actividades culturales, deportivas, educativas, de salud preventiva, y emprendimientos sociales. Es gratuito y los recursos se entregan por proyecto aprobado.",
+    "keywords": ["fondo SENAMA", "proyectos", "organizaciones mayores", "concursable", "participación", "autogestión"]
+  },
+  {
+    "id": "eleam-subsidio",
+    "category": "programas",
+    "subcategory": "cuidado-residencial",
+    "title": "Subsidio para Establecimientos de Larga Estadía (ELEAM)",
+    "content": "El Fondo Subsidio ELEAM es un programa de SENAMA que busca mejorar las condiciones de vida de adultos mayores dependientes y vulnerables que residen en Establecimientos de Larga Estadía. Beneficia a instituciones que administran ELEAM sin fines de lucro, quienes postulan a concursos para financiar proyectos que aborden: Satisfacción de necesidades básicas de los residentes (alimentación, vestuario, higiene). Atención médica y especializada (enfermería, kinesiología, terapia ocupacional). Estrategias de integración a la comunidad y envejecimiento activo. Protección de derechos de las personas mayores. Mejoramiento de infraestructura y equipamiento. Los residentes beneficiarios deben estar en situación de dependencia leve, moderada o severa certificada, y en vulnerabilidad social según Registro Social de Hogares. Las instituciones postulan a través de www.fondos.gob.cl cuando hay llamados a concurso. El subsidio cubre gastos operacionales y mejoras para el bienestar de residentes. SENAMA fiscaliza el uso adecuado de recursos y cumplimiento de estándares de calidad.",
+    "keywords": [
+      "ELEAM",
+      "residencia",
+      "larga estadía",
+      "dependencia",
+      "subsidio SENAMA",
+      "adultos mayores institucionales"
+    ]
   }
 ]
