@@ -1,34 +1,6 @@
 import { UserModel } from '../models/user.model.js';
-import { LLMService } from './llm.service.js';
 
-/**
- * UserProfileService
- *
- * Responsabilidades:
- * 1. Extraer información contextual de los mensajes del usuario
- * 2. Guardar esa información en la BD
- * 3. Usar esa información para personalizar respuestas
- *
- * Ejemplo de flujo:
- * Usuario: "Tengo 75 años y diabetes"
- *   ↓
- * Extrae: { age: 75, medical_conditions: ["diabetes"] }
- *   ↓
- * Guarda en BD
- *   ↓
- * Usuario pregunta después: "¿Qué puedo desayunar?"
- *   ↓
- * Carga perfil: { age: 75, medical_conditions: ["diabetes"] }
- *   ↓
- * Enriquece prompt: "El usuario tiene 75 años y diabetes. Pregunta: ¿Qué puedo desayunar?"
- *   ↓
- * LLM responde personalizado
- */
 export class UserProfileService {
-  /**
-   * Palabras clave para detectar información en los mensajes
-   * Se usan para extraer automáticamente datos del usuario
-   */
   static EXTRACTION_KEYWORDS = {
     age: ['tengo', 'soy', 'años', 'edad'],
     medical_conditions: ['diabetes', 'hipertensión', 'artritis', 'asma', 'depresión', 'ansiedad', 'alzheimer'],
@@ -36,17 +8,6 @@ export class UserProfileService {
     family: ['hijo', 'hija', 'nieto', 'nieta', 'hermano', 'hermana', 'esposo', 'esposa', 'madre', 'padre'],
   };
 
-  /**
-   * Extrae información contextual del mensaje del usuario
-   *
-   * @param {string} message - Mensaje del usuario
-   * @param {Object} currentProfile - Perfil actual del usuario
-   * @returns {Promise<Object>} - Información nueva extraída
-   *
-   * Ejemplo:
-   * Input: "Tengo 75 años"
-   * Output: { age: 75 }
-   */
   static async extractContextFromMessage(message, currentProfile = {}) {
     try {
       const extractedInfo = {};
@@ -62,22 +23,20 @@ export class UserProfileService {
       for (const pattern of namePatterns) {
         const nameMatch = message.match(pattern);
         if (nameMatch && !currentProfile.name) {
-          // Solo guardar si no existe ya en el perfil
           extractedInfo.name = nameMatch[1].trim();
           break; // Usar el primer nombre encontrado
         }
       }
 
       // ========== EXTRACCIÓN DE EDAD ==========
-      // Buscar patrones como "tengo 75 años", "soy de 80 años", etc.
+
       const ageMatch = message.match(/(\d{1,3})\s*años/i);
       if (ageMatch && !currentProfile.age) {
-        // Solo guardar si no existe ya en el perfil
         extractedInfo.age = parseInt(ageMatch[1]);
       }
 
       // ========== EXTRACCIÓN DE CONDICIONES MÉDICAS ==========
-      // Buscar palabras clave de condiciones médicas
+
       const foundConditions = [];
       for (const condition of this.EXTRACTION_KEYWORDS.medical_conditions) {
         if (lowerMessage.includes(condition)) {
@@ -85,17 +44,13 @@ export class UserProfileService {
         }
       }
       if (foundConditions.length > 0) {
-        // Fusionar con condiciones existentes
         const existingConditions = currentProfile.medical_conditions || [];
-        extractedInfo.medical_conditions = [
-          ...new Set([...existingConditions, ...foundConditions]), // Eliminar duplicados
-        ];
+        extractedInfo.medical_conditions = [...new Set([...existingConditions, ...foundConditions])];
       }
 
       // ========== EXTRACCIÓN DE MEDICAMENTOS ==========
-      // Si menciona medicamentos, extraer nombres
+
       if (lowerMessage.includes('tomo') || lowerMessage.includes('medicamento')) {
-        // Buscar palabras después de "tomo" o "medicamento"
         const medMatch = message.match(/tomo\s+([a-záéíóú\s]+?)(?:\.|,|y|o|$)/i);
         if (medMatch) {
           const medication = medMatch[1].trim();
@@ -105,7 +60,7 @@ export class UserProfileService {
       }
 
       // ========== EXTRACCIÓN DE FAMILIA ==========
-      // Buscar menciones de familia
+
       const familyMatch = message.match(/(mi|mis)\s+([\w\s]+?)\s+(?:se llama|llamada|es)\s+([a-záéíóúA-ZÁÉÍÓÚ]+)/i);
       if (familyMatch) {
         const relation = familyMatch[2].toLowerCase(); // "nieta", "hijo", etc.
@@ -114,7 +69,6 @@ export class UserProfileService {
         const existingFamily = currentProfile.family_members || [];
         const newMember = { name, relation };
 
-        // Evitar duplicados
         const isDuplicate = existingFamily.some((m) => m.name.toLowerCase() === name.toLowerCase());
 
         if (!isDuplicate) {
@@ -123,7 +77,7 @@ export class UserProfileService {
       }
 
       // ========== EXTRACCIÓN DE PREFERENCIAS ==========
-      // Buscar preferencias de comunicación
+
       if (lowerMessage.includes('mensaje corto') || lowerMessage.includes('respuesta corta')) {
         extractedInfo.preferences = {
           ...currentProfile.preferences,
@@ -137,24 +91,13 @@ export class UserProfileService {
         };
       }
 
-      // Registrar lo que se extrajo (para debugging)
-      if (Object.keys(extractedInfo).length > 0) {
-        console.log('✅ Información extraída del mensaje:', extractedInfo);
-      }
-
       return extractedInfo;
     } catch (error) {
       console.error('Error extrayendo contexto del mensaje:', error);
-      return {}; // En caso de error, retornar objeto vacío
+      return {};
     }
   }
 
-  /**
-   * Obtiene el perfil del usuario
-   *
-   * @param {number|string} userId - ID del usuario
-   * @returns {Promise<Object>} - Perfil del usuario
-   */
   static async getProfile(userId) {
     try {
       return await UserModel.getProfile(userId);
@@ -164,20 +107,12 @@ export class UserProfileService {
     }
   }
 
-  /**
-   * Actualiza el perfil del usuario con nueva información
-   *
-   * @param {number|string} userId - ID del usuario
-   * @param {Object} newData - Datos a actualizar
-   * @returns {Promise<Object>} - Perfil actualizado
-   */
   static async updateProfile(userId, newData) {
     try {
       if (!userId || Object.keys(newData).length === 0) {
         return {};
       }
 
-      // Agregar timestamp de última interacción
       const dataToSave = {
         ...newData,
         lastInteractionTime: new Date().toISOString(),
@@ -192,25 +127,9 @@ export class UserProfileService {
     }
   }
 
-  /**
-   * Enriquece el prompt del LLM con información del perfil del usuario
-   *
-   * @param {string} userQuestion - Pregunta del usuario
-   * @param {Object} userProfile - Perfil del usuario
-   * @returns {string} - Prompt enriquecido
-   *
-   * Ejemplo:
-   * Input: "¿Qué puedo desayunar?"
-   * Profile: { age: 75, medical_conditions: ["diabetes"] }
-   * Output: "El usuario es una persona de 75 años con diabetes.
-   *          Pregunta: ¿Qué puedo desayunar?
-   *          Responde considerando su edad y condiciones médicas."
-   */
   static enrichPromptWithContext(userQuestion, userProfile) {
     try {
       let contextParts = [];
-
-      // Construir contexto basado en el perfil
       if (userProfile.name) {
         contextParts.push(`El usuario se llama ${userProfile.name}.`);
       }
@@ -242,7 +161,6 @@ export class UserProfileService {
         contextParts.push('El usuario prefiere texto con tamaño de letra grande.');
       }
 
-      // Construir el prompt final
       let enrichedPrompt = userQuestion;
 
       if (contextParts.length > 0) {
@@ -252,28 +170,17 @@ export class UserProfileService {
       return enrichedPrompt;
     } catch (error) {
       console.error('Error enriqueciendo prompt:', error);
-      return userQuestion; // En caso de error, retornar pregunta original
+      return userQuestion;
     }
   }
 
-  /**
-   * Registra una interacción del usuario en su perfil
-   * Esto es útil para rastrear cuándo fue la última interacción
-   *
-   * @param {number|string} userId - ID del usuario
-   * @param {string} userQuestion - Pregunta del usuario
-   * @param {string} systemResponse - Respuesta del sistema
-   * @returns {Promise<void>}
-   */
   static async recordInteraction(userId, userQuestion, systemResponse) {
     try {
-      // Actualizar timestamp de última interacción
       await this.updateProfile(userId, {
         lastInteractionTime: new Date().toISOString(),
       });
     } catch (error) {
       console.error('Error registrando interacción:', error);
-      // No lanzar error, solo registrar en logs
     }
   }
 }

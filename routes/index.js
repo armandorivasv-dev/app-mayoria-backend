@@ -7,6 +7,8 @@ import { executeQuery } from '../config/database.js';
 import ttsRoutes from './tts.routes.js';
 import proactiveAgentRoutes from './proactiveAgent.routes.js';
 import reminderRoutes from './reminder.routes.js';
+import dietTrackingRoutes from './dietTracking.routes.js';
+import healthMetricsRoutes from './healthMetrics.routes.js';
 
 const router = express.Router();
 
@@ -17,6 +19,8 @@ router.use('/chat', chatRoutes);
 router.use('/tts', ttsRoutes);
 router.use('/proactive-agent', proactiveAgentRoutes);
 router.use('/reminders', reminderRoutes);
+router.use('/diet-tracking', dietTrackingRoutes);
+router.use('/health-metrics', healthMetricsRoutes);
 
 router.get('/health', async (req, res) => {
   try {

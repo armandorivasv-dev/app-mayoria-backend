@@ -214,4 +214,46 @@ export class HealthMetricsModel {
       return {};
     }
   }
+
+  /**
+   * Contar total de registros de síntomas
+   * @returns {Promise<Object>} - Objeto con count
+   */
+  static async countAllSymptoms() {
+    try {
+      const query = 'SELECT COUNT(*) FROM health_metrics';
+      const result = await executeQuery(query);
+      return result[0] ?? { count: 0 };
+    } catch (error) {
+      console.error('❌ Error contando síntomas:', error);
+      return { count: 0 };
+    }
+  }
+
+  /**
+   * Obtener últimos 5 síntomas registrados
+   * @returns {Promise<Array>} - Lista de últimos síntomas
+   */
+  static async getRecent5Symptoms() {
+    try {
+      const query = `
+        SELECT 
+          id,
+          user_id,
+          symptom,
+          frequency,
+          severity,
+          last_reported,
+          created_at
+        FROM health_metrics 
+        ORDER BY created_at DESC 
+        LIMIT 5
+      `;
+      const result = await executeQuery(query);
+      return result ?? [];
+    } catch (error) {
+      console.error('❌ Error obteniendo últimos síntomas:', error);
+      return [];
+    }
+  }
 }

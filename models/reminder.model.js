@@ -48,4 +48,46 @@ export class ReminderModel {
 
     return await executeQuery(query, [sessionId]);
   }
+
+  /**
+   * Contar total de recordatorios
+   * @returns {Promise<Object>} - Objeto con count
+   */
+  static async countAllReminders() {
+    try {
+      const query = 'SELECT COUNT(*) FROM reminders';
+      const result = await executeQuery(query);
+      return result[0] ?? { count: 0 };
+    } catch (error) {
+      console.error('❌ Error contando recordatorios:', error);
+      return { count: 0 };
+    }
+  }
+
+  /**
+   * Obtener últimos 5 recordatorios
+   * @returns {Promise<Array>} - Lista de últimos recordatorios
+   */
+  static async getRecent5Reminders() {
+    try {
+      const query = `
+        SELECT 
+          id,
+          session_id,
+          title,
+          description,
+          scheduled_time,
+          status,
+          created_at
+        FROM reminders 
+        ORDER BY created_at DESC 
+        LIMIT 5
+      `;
+      const result = await executeQuery(query);
+      return result ?? [];
+    } catch (error) {
+      console.error('❌ Error obteniendo últimos recordatorios:', error);
+      return [];
+    }
+  }
 }

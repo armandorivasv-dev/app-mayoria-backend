@@ -2,36 +2,13 @@ import { DIET_ANALYSIS_CONFIG } from '../config/dietAnalysis.config.js';
 import { DietTrackingModel } from '../models/dietTracking.model.js';
 import { EntityExtractorService } from './entityExtractor.service.js';
 
-/**
- * DietAnalysisService
- *
- * Responsabilidades:
- * 1. Analizar alimentos mencionados por el usuario
- * 2. Clasificar alimentos (FORBIDDEN, CAUTION, RECOMMENDED)
- * 3. Calcular impacto en glucosa
- * 4. Generar alertas y recomendaciones
- * 5. Guardar en BD para seguimiento
- */
 export class DietAnalysisService {
-  /**
-   * Analizar mensaje del usuario para detectar alimentos
-   * Retorna análisis completo con alertas y recomendaciones
-   *
-   * @param {string} userMessage - Mensaje del usuario
-   * @param {number} userId - ID del usuario
-   * @param {Object} userProfile - Perfil del usuario
-   * @returns {Promise<Object>} - Análisis de dieta
-   */
   static async analyzeDiet(userMessage, userId, userProfile = {}) {
     try {
-      console.log(`\n🍽️ [DietAnalysis] Analizando mensaje: "${userMessage}"`);
-
       // [1] Extraer alimentos del mensaje
       const foodItems = this._extractFoodItems(userMessage);
-      console.log(`📍 [DietAnalysis] Alimentos detectados:`, foodItems);
 
       if (foodItems.length === 0) {
-        console.log(`ℹ️ [DietAnalysis] No se detectaron alimentos en el mensaje`);
         return {
           hasDietInfo: false,
           foods: [],
@@ -42,7 +19,6 @@ export class DietAnalysisService {
 
       // [2] Validar para diabetes (si el usuario es diabético)
       const isDiabetic = userProfile?.medical_conditions?.includes('diabetes');
-      console.log(`🏥 [DietAnalysis] ¿Usuario diabético? ${isDiabetic}`);
 
       // [3] Analizar cada alimento
       const analysisResults = [];
@@ -69,13 +45,6 @@ export class DietAnalysisService {
       // [5] Generar alertas y recomendaciones
       const { alert, advice, severity } = this._generateDietAlert(analysisResults, totalGlucoseImpact, isDiabetic);
 
-      console.log(`✅ [DietAnalysis] Análisis completado:`, {
-        foods: foodItems.length,
-        totalGlucoseImpact,
-        hasAlerts,
-        hasForbidden,
-      });
-
       return {
         hasDietInfo: true,
         foods: analysisResults,
@@ -87,7 +56,6 @@ export class DietAnalysisService {
         hasForbidden,
       };
     } catch (error) {
-      console.error('❌ [DietAnalysis] Error analizando dieta:', error);
       return {
         hasDietInfo: false,
         foods: [],
@@ -98,14 +66,6 @@ export class DietAnalysisService {
     }
   }
 
-  /**
-   * Extraer alimentos del mensaje del usuario
-   * Busca palabras clave en FOODS_CLASSIFICATION
-   *
-   * @private
-   * @param {string} message - Mensaje del usuario
-   * @returns {Array<string>} - Lista de alimentos detectados
-   */
   static _extractFoodItems(message) {
     const lowerMessage = message.toLowerCase();
     const detectedFoods = [];
@@ -135,15 +95,6 @@ export class DietAnalysisService {
     return [...new Set(detectedFoods)];
   }
 
-  /**
-   * Analizar un alimento individual
-   * Retorna impacto, carbohidratos, glucosa, etc.
-   *
-   * @private
-   * @param {string} foodItem - Nombre del alimento
-   * @param {boolean} isDiabetic - ¿Es diabético el usuario?
-   * @returns {Object} - Análisis del alimento
-   */
   static _analyzeFoodItem(foodItem, isDiabetic = false) {
     const lowerFood = foodItem.toLowerCase();
 
@@ -226,15 +177,6 @@ export class DietAnalysisService {
     };
   }
 
-  /**
-   * Generar alertas y recomendaciones basadas en análisis
-   *
-   * @private
-   * @param {Array} analysisResults - Resultados del análisis
-   * @param {number} totalGlucoseImpact - Impacto total en glucosa
-   * @param {boolean} isDiabetic - ¿Es diabético?
-   * @returns {Object} - Alert, advice, severity
-   */
   static _generateDietAlert(analysisResults, totalGlucoseImpact, isDiabetic) {
     let alert = null;
     let advice = null;
@@ -299,12 +241,6 @@ export class DietAnalysisService {
     return { alert, advice, severity };
   }
 
-  /**
-   * Obtener resumen de dieta del usuario
-   *
-   * @param {number} userId - ID del usuario
-   * @returns {Promise<Object>} - Resumen de dieta
-   */
   static async getDietSummary(userId) {
     try {
       const summary = await DietTrackingModel.getDietSummary(userId);

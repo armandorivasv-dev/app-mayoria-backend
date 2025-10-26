@@ -3,38 +3,9 @@ import { HealthMetricsModel } from '../models/healthMetrics.model.js';
 import { UserProfileService } from './userProfile.service.js';
 import { DECISION_MAKING_CONFIG } from '../config/decisionMaking.config.js';
 
-/**
- * HealthMonitoringAgentService
- *
- * Responsabilidades:
- * 1. Analizar el historial de conversaciones del usuario
- * 2. Detectar patrones de síntomas
- * 3. Generar alertas proactivas cuando detecta patrones
- * 4. Sugerir acciones basadas en patrones detectados
- *
- * Ejemplo de flujo:
- * Usuario reporta "cansancio" en conversación 1
- * Usuario reporta "cansancio" en conversación 2
- * Usuario reporta "cansancio" en conversación 3
- *    ↓
- * Agente detecta: Patrón de cansancio (3 veces en 24 horas)
- *    ↓
- * Agente genera alerta: "Notamos que reportas cansancio frecuente.
- *                        En diabetes, esto puede indicar glucosa descontrolada.
- *                        ¿Mediste tu glucosa hoy?"
- */
 export class HealthMonitoringAgentService {
-  /**
-   * Analizar el historial de conversaciones del usuario
-   *
-   * @param {number} userId - ID del usuario
-   * @param {number} limit - Número de conversaciones a analizar (default: 10)
-   * @returns {Promise<Array>} - Historial de conversaciones
-   */
   static async analyzeConversationHistory(userId, limit = 10) {
     try {
-      console.log(`📖 [HealthMonitoringAgent] Analizando historial del usuario ${userId}...`);
-
       // Obtener últimas conversaciones del usuario
       const conversationHistory = await MessageModel.findByUserId(userId, limit);
 
@@ -52,17 +23,8 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  /**
-   * Detectar patrones en el historial de conversaciones
-   *
-   * @param {Array} conversationHistory - Historial de conversaciones
-   * @param {Object} userProfile - Perfil del usuario
-   * @returns {Promise<Object>} - Patrones detectados
-   */
   static async detectPatterns(conversationHistory, userProfile = {}) {
     try {
-      console.log('🔍 [HealthMonitoringAgent] Detectando patrones...');
-
       const { SYMPTOMS_KEYWORDS, MONITORING } = DECISION_MAKING_CONFIG;
       const patterns = {
         symptoms: {},
@@ -71,12 +33,9 @@ export class HealthMonitoringAgentService {
         recommendations: [],
       };
 
-      // [1] Extraer síntomas SOLO del user_question (no de system_response)
-      // ⭐ CORRECCIÓN: Evitar falsos positivos al analizar respuestas del sistema
       for (const conversation of conversationHistory) {
         const userQuestion = conversation.user_question?.toLowerCase() || '';
 
-        // Buscar síntomas SOLO en lo que el usuario preguntó
         for (const symptom of SYMPTOMS_KEYWORDS) {
           if (userQuestion.includes(symptom)) {
             if (!patterns.symptoms[symptom]) {
@@ -96,8 +55,6 @@ export class HealthMonitoringAgentService {
         }
       }
 
-      // [2] Identificar síntomas frecuentes (3+ veces en historial)
-      // ⭐ NOTA: MIN_FREQUENCY_FOR_PATTERN = 3 (configurado en decisionMaking.config.js)
       for (const [symptom, data] of Object.entries(patterns.symptoms)) {
         if (data.count >= MONITORING.MIN_FREQUENCY_FOR_PATTERN) {
           patterns.frequentSymptoms.push({
@@ -110,7 +67,6 @@ export class HealthMonitoringAgentService {
         }
       }
 
-      // [3] Detectar patrones de riesgo basados en condiciones médicas
       if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
         patterns.riskPatterns = this._evaluateRiskPatterns(patterns.frequentSymptoms, userProfile);
       }
@@ -133,23 +89,8 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  // ⭐ ELIMINADO: generateConsolidatedHealthAlert - No se usa en frontend
-  // Se mantiene generateProactiveAlert que SÍ se usa
-
-  /**
-   * Generar alerta proactiva basada en patrones detectados
-   *
-   * @param {Object} patterns - Patrones detectados
-   * @param {Object} userProfile - Perfil del usuario
-   * @param {Array} currentSymptoms - Síntomas actuales reportados por el usuario (NUEVO)
-   * @returns {Promise<Object>} - Alerta generada
-   */
   static async generateProactiveAlert(patterns, userProfile = {}, currentSymptoms = []) {
     try {
-      console.log('🔔 [HealthMonitoringAgent] Generando alerta proactiva...');
-      console.log('🔔 [DEBUG] currentSymptoms recibidos:', currentSymptoms);
-      console.log('🔔 [DEBUG] patterns.frequentSymptoms:', patterns.frequentSymptoms);
-
       const alert = {
         hasAlert: false,
         severity: 'LOW',
@@ -160,38 +101,30 @@ export class HealthMonitoringAgentService {
 
       // Si no hay síntomas frecuentes, no generar alerta
       if (patterns.frequentSymptoms.length === 0) {
-        console.log('ℹ️ No hay síntomas frecuentes para alertar (se necesitan 3+ menciones)');
         return alert;
       }
 
       // [1] Priorizar síntoma ACTUAL sobre síntomas históricos
       let symptomName = '';
       let frequency = 0;
-      
-      // ⭐ CORRECCIÓN: Si hay síntoma actual, usarlo primero
+
       if (currentSymptoms.length > 0) {
         symptomName = currentSymptoms[0];
         // Buscar si este síntoma está en los frecuentes para obtener su frecuencia
-        const matchingFrequent = patterns.frequentSymptoms.find(fs =>
-          fs.symptom.toLowerCase() === symptomName.toLowerCase()
+        const matchingFrequent = patterns.frequentSymptoms.find(
+          (fs) => fs.symptom.toLowerCase() === symptomName.toLowerCase()
         );
         frequency = matchingFrequent ? matchingFrequent.frequency : 1;
-        console.log(`🔔 Usando síntoma ACTUAL: "${symptomName}" (frecuencia: ${frequency})`);
-        console.log(`🔔 [DEBUG] matchingFrequent:`, matchingFrequent);
       } else {
-        // Si no hay síntoma actual, usar el más frecuente del historial
         const topSymptom = patterns.frequentSymptoms[0];
         symptomName = topSymptom.symptom;
         frequency = topSymptom.frequency;
-        console.log(`🔔 Usando síntoma HISTÓRICO: "${symptomName}" (frecuencia: ${frequency})`);
       }
 
-      // [2] Construir mensaje de alerta
       alert.hasAlert = true;
-      // ⭐ NOTA: Mostrar síntoma actual si existe, sino síntoma histórico
+
       alert.message = `🔔 Notamos que reportas "${symptomName}" frecuentemente (${frequency} veces). `;
 
-      // [3] Agregar contexto basado en condiciones médicas
       if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
         const condition = userProfile.medical_conditions[0];
         alert.message += `Basado en tu ${condition}, esto podría ser importante. `;
@@ -208,7 +141,6 @@ export class HealthMonitoringAgentService {
         alert.actionType = 'MONITOR';
       }
 
-      // [4] Si hay patrones de riesgo, aumentar severidad
       if (patterns.riskPatterns.length > 0) {
         alert.severity = 'HIGH';
         alert.actionType = 'ALERT_DOCTOR';
@@ -216,7 +148,6 @@ export class HealthMonitoringAgentService {
         alert.message += `Te recomendamos contactar a tu médico urgentemente.`;
       }
 
-      console.log('✅ Alerta generada:', alert);
       return alert;
     } catch (error) {
       console.error('Error generando alerta proactiva:', error);
@@ -230,26 +161,13 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  /**
-   * Método principal: Monitorear salud del usuario y generar alertas
-   *
-   * @param {number} userId - ID del usuario
-   * @param {number} sessionId - ID de la sesión (opcional)
-   * @returns {Promise<Object>} - Resultado del monitoreo
-   */
   static async monitorUserHealth(userId, sessionId = null, currentSymptoms = []) {
     try {
-      console.log(`\n🏥 [HealthMonitoringAgent] Iniciando monitoreo de salud para usuario ${userId}...`);
-
-      // [1] Obtener perfil del usuario
       const userProfile = await UserProfileService.getProfile(userId);
-      console.log('👤 Perfil del usuario:', userProfile);
 
-      // [2] Analizar historial de conversaciones
       const conversationHistory = await this.analyzeConversationHistory(userId, 10);
 
       if (conversationHistory.length === 0) {
-        console.log('⚠️ No hay historial para monitorear');
         return {
           userId,
           monitored: false,
@@ -257,16 +175,11 @@ export class HealthMonitoringAgentService {
         };
       }
 
-      // [3] Detectar patrones
       const patterns = await this.detectPatterns(conversationHistory, userProfile);
 
-      // [4] Generar alerta si hay patrones
       const alert = await this.generateProactiveAlert(patterns, userProfile, currentSymptoms);
 
-      // [5] Obtener métricas de salud
       const healthSummary = await HealthMetricsModel.getHealthSummary(userId);
-
-      console.log('✅ [HealthMonitoringAgent] Monitoreo completado\n');
 
       return {
         userId,
@@ -286,29 +199,14 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  /**
-   * Obtener recomendaciones personalizadas basadas en síntomas recientes y condiciones médicas
-   *
-   * @param {Object} patterns - Patrones detectados (puede estar vacío)
-   * @param {Object} userProfile - Perfil del usuario
-   * @returns {Array} - Lista de recomendaciones
-   */
   static async getPersonalizedRecommendations(patterns = {}, userProfile = {}) {
     try {
-      console.log('💡 [HealthMonitoringAgent] Generando recomendaciones personalizadas...');
-      console.log('💡 [HealthMonitoringAgent] patterns:', patterns);
-      console.log('💡 [HealthMonitoringAgent] userProfile:', userProfile);
-
       const recommendations = [];
 
-      // ⭐ CORRECCIÓN: Si patterns está vacío o no tiene frequentSymptoms,
-      // usar recomendaciones basadas SOLO en condiciones médicas
       const hasFrequentSymptoms = patterns.frequentSymptoms && patterns.frequentSymptoms.length > 0;
 
-      // [1] Recomendaciones basadas en síntomas frecuentes (si existen)
       if (hasFrequentSymptoms) {
         const topSymptom = patterns.frequentSymptoms[0].symptom;
-        console.log('💡 [HealthMonitoringAgent] Síntoma más frecuente:', topSymptom);
 
         if (topSymptom.includes('cansancio') || topSymptom.includes('fatiga')) {
           recommendations.push(
@@ -343,7 +241,6 @@ export class HealthMonitoringAgentService {
         }
       }
 
-      // [2] Recomendaciones basadas en condiciones médicas (SIEMPRE se aplican)
       if (userProfile.medical_conditions && userProfile.medical_conditions.length > 0) {
         if (userProfile.medical_conditions.some((c) => c.toLowerCase().includes('diabetes'))) {
           recommendations.push(
@@ -371,8 +268,6 @@ export class HealthMonitoringAgentService {
         );
       }
 
-      console.log('✅ Recomendaciones generadas:', recommendations.length);
-      console.log('✅ Recomendaciones:', recommendations);
       return recommendations;
     } catch (error) {
       console.error('Error generando recomendaciones:', error);
@@ -380,11 +275,6 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  /**
-   * ⭐ NUEVO MÉTODO AUXILIAR: Generar recomendaciones consolidadas (sin duplicación)
-   * Combina recomendaciones por síntoma + recomendaciones por condición médica
-   * @private
-   */
   static async _generateConsolidatedRecommendations(patterns, userProfile, symptomName) {
     try {
       const recommendations = [];
@@ -453,7 +343,6 @@ export class HealthMonitoringAgentService {
         );
       }
 
-      console.log('✅ Recomendaciones consolidadas generadas:', recommendations.length);
       return recommendations;
     } catch (error) {
       console.error('Error generando recomendaciones consolidadas:', error);
@@ -461,10 +350,6 @@ export class HealthMonitoringAgentService {
     }
   }
 
-  /**
-   * Método auxiliar: Evaluar patrones de riesgo
-   * @private
-   */
   static _evaluateRiskPatterns(frequentSymptoms, userProfile = {}) {
     const riskPatterns = [];
     const { RISK_FACTORS } = DECISION_MAKING_CONFIG;

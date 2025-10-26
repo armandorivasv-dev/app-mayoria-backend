@@ -246,4 +246,48 @@ export class DietTrackingModel {
       return 0;
     }
   }
+
+  /**
+   * Contar total de registros de alimentos
+   * @returns {Promise<Object>} - Objeto con count
+   */
+  static async countAllFoods() {
+    try {
+      const query = 'SELECT COUNT(*) FROM diet_tracking';
+      const result = await executeQuery(query);
+      return result[0] ?? { count: 0 };
+    } catch (error) {
+      console.error('❌ [DietTracking] Error contando alimentos:', error);
+      return { count: 0 };
+    }
+  }
+
+  /**
+   * Obtener últimos 5 alimentos registrados
+   * @returns {Promise<Array>} - Lista de últimos alimentos
+   */
+  static async getRecent5Foods() {
+    try {
+      const query = `
+        SELECT 
+          id,
+          user_id,
+          food_item,
+          impact,
+          carbs_estimate,
+          glucose_impact_estimate,
+          frequency,
+          last_consumed,
+          created_at
+        FROM diet_tracking 
+        ORDER BY created_at DESC 
+        LIMIT 5
+      `;
+      const result = await executeQuery(query);
+      return result ?? [];
+    } catch (error) {
+      console.error('❌ [DietTracking] Error obteniendo últimos alimentos:', error);
+      return [];
+    }
+  }
 }
