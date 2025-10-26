@@ -8,6 +8,7 @@ import { EmergencyDetectorService } from '../services/emergencyDetector.service.
 import { ConfirmationDetectorService } from '../services/confirmationDetector.service.js';
 import { DecisionMakingAgentService } from '../services/decisionMakingAgent.service.js';
 import { HealthMonitoringAgentService } from '../services/healthMonitoringAgent.service.js';
+import { DietAnalysisService } from '../services/dietAnalysis.service.js';
 
 export const handleChat = async (req, res) => {
   const startTime = Date.now();
@@ -20,8 +21,23 @@ export const handleChat = async (req, res) => {
       return res.status(400).json({ error: 'Consulta requerida y válida.' });
     }
 
-    // ⭐ DECLARAR userProfile AL INICIO para que esté disponible en todo el scope
+    // ⭐ DECLARAR userProfile Y userId AL INICIO para que estén disponibles en todo el scope
     let userProfile = {};
+    let userId = null;
+
+    // ⭐ OBTENER userId DESDE sessionId AL INICIO
+    try {
+      userId = await SessionModel.getUserIdBySessionId(sessionId);
+      if (!userId) {
+        userId = 1;
+        await SessionModel.linkUserToSession(sessionId, userId);
+        console.log(`✅ [chat.controller] Sesión ${sessionId} vinculada a usuario ${userId}`);
+      }
+      console.log(`✅ [chat.controller] userId obtenido: ${userId}`);
+    } catch (error) {
+      console.error('❌ [chat.controller] Error obteniendo userId:', error);
+      userId = 1; // Fallback a usuario 1
+    }
 
     // ========== DETECCIÓN DE EMERGENCIAS CRÍTICAS ==========
     // ⭐ PASO 1: Solo retornar inmediatamente para CRITICAL
@@ -31,13 +47,7 @@ export const handleChat = async (req, res) => {
     if (emergencyDetection.severity === 'CRITICAL') {
       console.log('🚨 [chat.controller] EMERGENCIA CRÍTICA detectada - Retornando inmediatamente');
 
-      // Obtener user_id para registrar el evento
-      let userId = await SessionModel.getUserIdBySessionId(sessionId);
-      if (!userId) {
-        userId = 1;
-        await SessionModel.linkUserToSession(sessionId, userId);
-      }
-
+      // ⭐ userId ya está disponible desde el inicio
       // Registrar el evento de emergencia
       EmergencyDetectorService.recordEmergencyEvent(
         userId,
@@ -99,14 +109,7 @@ export const handleChat = async (req, res) => {
     } else {
       // ========== NUEVA LÓGICA: CONTEXTO PERSISTENTE + CONFIRMACIÓN ==========
 
-      // [PASO 1] Obtener user_id desde session_id
-      let userId = await SessionModel.getUserIdBySessionId(sessionId);
-
-      if (!userId) {
-        userId = 1;
-        await SessionModel.linkUserToSession(sessionId, userId);
-        console.log(`✅ Sesión ${sessionId} vinculada a usuario ${userId}`);
-      }
+      // ⭐ userId ya está disponible desde el inicio, no necesita obtenerlo de nuevo
 
       // [PASO 2] Obtener perfil actual del usuario
       userProfile = await UserProfileService.getProfile(userId);
@@ -275,6 +278,37 @@ export const handleChat = async (req, res) => {
         console.log('📊 [chat.controller] Síntomas frecuentes incluidos en respuesta:', response.frequentSymptoms);
       }
     }
+
+    // ========== ANÁLISIS DE DIETA (NUEVO) ==========
+    // ⭐ Analizar si el usuario mencionó alimentos
+    // ⭐ IMPORTANTE: Esto está DESPUÉS de crear response para evitar errores de inicialización
+    try {
+      const dietAnalysis = await DietAnalysisService.analyzeDiet(userQuestion, userId, userProfile);
+
+      if (dietAnalysis.hasDietInfo) {
+        console.log('🍽️ [chat.controller] Análisis de dieta completado:', {
+          foods: dietAnalysis.foods.length,
+          alert: dietAnalysis.alert,
+          severity: dietAnalysis.severity,
+        });
+
+        // Agregar análisis de dieta a la respuesta
+        response.dietAnalysis = {
+          hasDietInfo: true,
+          foods: dietAnalysis.foods,
+          totalGlucoseImpact: dietAnalysis.totalGlucoseImpact,
+          alert: dietAnalysis.alert,
+          advice: dietAnalysis.advice,
+          severity: dietAnalysis.severity,
+          hasAlerts: dietAnalysis.hasAlerts,
+          hasForbidden: dietAnalysis.hasForbidden,
+        };
+      }
+    } catch (dietError) {
+      console.error('❌ [chat.controller] Error en análisis de dieta:', dietError);
+      // No interrumpir el flujo si falla análisis de dieta
+    }
+    // ========== FIN ANÁLISIS DE DIETA ==========
 
     // ⭐ ELIMINADO: Lógica de consolidatedAlert - No se usa en frontend
     // El frontend usa frequentSymptoms que ya está disponible en agentResult

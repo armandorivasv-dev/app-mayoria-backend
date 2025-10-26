@@ -1,0 +1,81 @@
+-- =================================================================
+-- TABLA: diet_tracking
+-- Propósito: Guardar alimentos consumidos por el usuario para análisis de dieta
+-- =================================================================
+
+-- 1. CREAR LA SECUENCIA PARA EL ID AUTOINCREMENTAL
+CREATE SEQUENCE IF NOT EXISTS public.diet_tracking_id_seq
+    INCREMENT 1
+    START 1
+    MINVALUE 1
+    MAXVALUE 2147483647
+    CACHE 1;
+
+-- 2. CREAR LA TABLA PRINCIPAL 'diet_tracking'
+CREATE TABLE IF NOT EXISTS public.diet_tracking
+(
+    id integer NOT NULL DEFAULT nextval('diet_tracking_id_seq'::regclass),
+    user_id integer NOT NULL,
+    food_item character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    food_category character varying(100) COLLATE pg_catalog."default",
+    impact character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    carbs_estimate numeric(5,2),
+    sugar_estimate numeric(5,2),
+    portion_size character varying(100) COLLATE pg_catalog."default",
+    glucose_impact_estimate integer,
+    frequency integer DEFAULT 1,
+    user_notes text COLLATE pg_catalog."default",
+    last_consumed timestamp with time zone DEFAULT now(),
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT diet_tracking_pkey PRIMARY KEY (id),
+    CONSTRAINT diet_tracking_user_id_fkey FOREIGN KEY (user_id)
+        REFERENCES public.users (id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE CASCADE,
+    CONSTRAINT diet_tracking_user_food_unique UNIQUE (user_id, food_item)
+)
+TABLESPACE pg_default;
+
+-- 3. VINCULAR LA SECUENCIA A LA COLUMNA DE LA TABLA
+ALTER SEQUENCE public.diet_tracking_id_seq
+    OWNED BY public.diet_tracking.id;
+
+-- 4. ASIGNAR PROPIETARIOS
+ALTER TABLE IF EXISTS public.diet_tracking
+    OWNER to postgres;
+ALTER SEQUENCE public.diet_tracking_id_seq
+    OWNER TO postgres;
+
+-- 5. CREAR ÍNDICES PARA OPTIMIZAR CONSULTAS
+CREATE INDEX IF NOT EXISTS idx_diet_tracking_user_id
+    ON public.diet_tracking USING btree (user_id ASC NULLS LAST)
+    WITH (fillfactor=100, deduplicate_items=True)
+    TABLESPACE pg_default;
+
+CREATE INDEX IF NOT EXISTS idx_diet_tracking_impact
+    ON public.diet_tracking USING btree (impact COLLATE pg_catalog."default" ASC NULLS LAST)
+    WITH (fillfactor=100, deduplicate_items=True)
+    TABLESPACE pg_default;
+
+CREATE INDEX IF NOT EXISTS idx_diet_tracking_user_impact
+    ON public.diet_tracking USING btree (user_id ASC NULLS LAST, impact COLLATE pg_catalog."default" ASC NULLS LAST)
+    WITH (fillfactor=100, deduplicate_items=True)
+    TABLESPACE pg_default;
+
+CREATE INDEX IF NOT EXISTS idx_diet_tracking_last_consumed
+    ON public.diet_tracking USING btree (last_consumed DESC NULLS LAST)
+    WITH (fillfactor=100, deduplicate_items=True)
+    TABLESPACE pg_default;
+
+CREATE INDEX IF NOT EXISTS idx_diet_tracking_frequency
+    ON public.diet_tracking USING btree (frequency DESC NULLS LAST)
+    WITH (fillfactor=100, deduplicate_items=True)
+    TABLESPACE pg_default;
+
+-- 6. CREAR TRIGGER PARA ACTUALIZAR updated_at
+CREATE OR REPLACE TRIGGER update_diet_tracking_updated_at
+    BEFORE UPDATE 
+    ON public.diet_tracking
+    FOR EACH ROW
+    EXECUTE FUNCTION public.update_updated_at_column();
